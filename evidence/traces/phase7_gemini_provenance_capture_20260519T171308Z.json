@@ -1,0 +1,222 @@
+{
+  "artifactType": "partial_gemini_provenance_attempt",
+  "phase": "Phase 7 Gemini provenance remediation for DrainGuard CIRO Phase 6 outcomes",
+  "createdAt": "2026-05-19T17:13:08.216Z",
+  "credentialCheck": {
+    "source": "process.env.GOOGLE_API_KEY",
+    "status": "set",
+    "apiKeyStored": false,
+    "apiKeyPrinted": false
+  },
+  "apiProvider": "Google Generative Language API",
+  "apiEndpointFamily": "v1beta generateContent",
+  "sdkDependencyAdded": false,
+  "modelSelection": {
+    "status": "fixed_model_used_without_model_list",
+    "selectedModelName": "models/gemini-2.0-flash",
+    "selectedModelDisplayName": "Gemini 2.0 Flash"
+  },
+  "calls": [
+    {
+      "purpose": "simulation assumption review",
+      "outputOwnership": "simulation",
+      "timestamp": "2026-05-19T17:13:08.217Z",
+      "modelName": "models/gemini-2.0-flash",
+      "status": "partial_or_failed",
+      "httpStatus": 429,
+      "statusText": "Too Many Requests",
+      "latencyMs": 699,
+      "responseId": null,
+      "modelVersion": null,
+      "usageMetadata": null,
+      "finishReasons": [],
+      "safetyRatings": [],
+      "responseText": "",
+      "responseJson": null,
+      "parseStatus": "missing_text",
+      "parseError": "No response text returned.",
+      "responseComplete": false,
+      "successCriteria": {
+        "httpOk": false,
+        "noMaxTokens": true,
+        "hasCompleteText": false,
+        "parseableJson": false,
+        "noSecretLeakage": true
+      },
+      "requestStored": {
+        "promptPurpose": "simulation assumption review",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      },
+      "error": {
+        "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\nPlease retry in 49.985472887s.",
+        "status": "RESOURCE_EXHAUSTED"
+      }
+    },
+    {
+      "purpose": "baseline fairness interpretation",
+      "outputOwnership": "baseline",
+      "timestamp": "2026-05-19T17:13:08.916Z",
+      "modelName": "models/gemini-2.0-flash",
+      "status": "partial_or_failed",
+      "httpStatus": 429,
+      "statusText": "Too Many Requests",
+      "latencyMs": 560,
+      "responseId": null,
+      "modelVersion": null,
+      "usageMetadata": null,
+      "finishReasons": [],
+      "safetyRatings": [],
+      "responseText": "",
+      "responseJson": null,
+      "parseStatus": "missing_text",
+      "parseError": "No response text returned.",
+      "responseComplete": false,
+      "successCriteria": {
+        "httpOk": false,
+        "noMaxTokens": true,
+        "hasCompleteText": false,
+        "parseableJson": false,
+        "noSecretLeakage": true
+      },
+      "requestStored": {
+        "promptPurpose": "baseline fairness interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      },
+      "error": {
+        "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\nPlease retry in 49.425661491s.",
+        "status": "RESOURCE_EXHAUSTED"
+      }
+    },
+    {
+      "purpose": "recovery interpretation",
+      "outputOwnership": "recovery",
+      "timestamp": "2026-05-19T17:13:09.476Z",
+      "modelName": "models/gemini-2.0-flash",
+      "status": "partial_or_failed",
+      "httpStatus": 429,
+      "statusText": "Too Many Requests",
+      "latencyMs": 673,
+      "responseId": null,
+      "modelVersion": null,
+      "usageMetadata": null,
+      "finishReasons": [],
+      "safetyRatings": [],
+      "responseText": "",
+      "responseJson": null,
+      "parseStatus": "missing_text",
+      "parseError": "No response text returned.",
+      "responseComplete": false,
+      "successCriteria": {
+        "httpOk": false,
+        "noMaxTokens": true,
+        "hasCompleteText": false,
+        "parseableJson": false,
+        "noSecretLeakage": true
+      },
+      "requestStored": {
+        "promptPurpose": "recovery interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      },
+      "error": {
+        "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\nPlease retry in 49.161526157s.",
+        "status": "RESOURCE_EXHAUSTED"
+      }
+    },
+    {
+      "purpose": "degraded-mode interpretation",
+      "outputOwnership": "degradedMode",
+      "timestamp": "2026-05-19T17:13:10.149Z",
+      "modelName": "models/gemini-2.0-flash",
+      "status": "partial_or_failed",
+      "httpStatus": 429,
+      "statusText": "Too Many Requests",
+      "latencyMs": 245,
+      "responseId": null,
+      "modelVersion": null,
+      "usageMetadata": null,
+      "finishReasons": [],
+      "safetyRatings": [],
+      "responseText": "",
+      "responseJson": null,
+      "parseStatus": "missing_text",
+      "parseError": "No response text returned.",
+      "responseComplete": false,
+      "successCriteria": {
+        "httpOk": false,
+        "noMaxTokens": true,
+        "hasCompleteText": false,
+        "parseableJson": false,
+        "noSecretLeakage": true
+      },
+      "requestStored": {
+        "promptPurpose": "degraded-mode interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      },
+      "error": {
+        "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 48.516266318s.",
+        "status": "RESOURCE_EXHAUSTED"
+      }
+    }
+  ],
+  "capturedOwnership": {
+    "simulation": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked_partial_gemini_provenance",
+      "evidenceCallPurpose": "simulation assumption review",
+      "modelName": null,
+      "responseId": null,
+      "parseStatus": "missing_text",
+      "finishReasons": []
+    },
+    "baseline": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked_partial_gemini_provenance",
+      "evidenceCallPurpose": "baseline fairness interpretation",
+      "modelName": null,
+      "responseId": null,
+      "parseStatus": "missing_text",
+      "finishReasons": []
+    },
+    "recovery": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked_partial_gemini_provenance",
+      "evidenceCallPurpose": "recovery interpretation",
+      "modelName": null,
+      "responseId": null,
+      "parseStatus": "missing_text",
+      "finishReasons": []
+    },
+    "degradedMode": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked_partial_gemini_provenance",
+      "evidenceCallPurpose": "degraded-mode interpretation",
+      "modelName": null,
+      "responseId": null,
+      "parseStatus": "missing_text",
+      "finishReasons": []
+    }
+  },
+  "ownershipStatusChanges": [],
+  "demoEvidenceEligible": false,
+  "exportableAsCapturedGeminiTrace": false,
+  "secretHandling": {
+    "apiKeyPersisted": false,
+    "apiKeyPrinted": false,
+    "secretHeadersStored": false,
+    "rawSecretMaterialStored": false
+  },
+  "traceUsageNotes": [
+    "One or more calls failed remediation criteria; this artifact is audit trail only unless every call succeeds.",
+    "Responses are real Gemini API responses captured from process.env.GOOGLE_API_KEY; the key and secret headers are not stored.",
+    "This artifact captures interpretation ownership only; deterministic helpers remain responsible for metric arithmetic.",
+    "The scenario remains synthetic demo data and does not represent real dispatch, public alerts, or social media collection."
+  ]
+}

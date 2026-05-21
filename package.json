@@ -1,0 +1,39 @@
+{
+  "name": "drainguard-ciro",
+  "version": "0.0.0",
+  "private": true,
+  "description": "DrainGuard CIRO hackathon prototype workspace. Phase 0 setup only; product behavior is not implemented yet.",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "agents:build": "npm run build --workspace @drainguard/agents",
+    "agents:test": "npm test --workspace @drainguard/agents",
+    "agents:typecheck": "npm run typecheck --workspace @drainguard/agents",
+    "api:build": "npm run build --workspace @drainguard/api",
+    "api:dev": "npm run dev --workspace @drainguard/api",
+    "api:test": "npm test --workspace @drainguard/api",
+    "api:typecheck": "npm run typecheck --workspace @drainguard/api",
+    "contracts:build": "npm run build --workspace @drainguard/contracts",
+    "contracts:test": "npm test --workspace @drainguard/contracts",
+    "contracts:typecheck": "npm run typecheck --workspace @drainguard/contracts",
+    "dashboard:build": "npm run build --workspace @drainguard/dashboard",
+    "dashboard:dev": "npm run dev --workspace @drainguard/dashboard --",
+    "dashboard:test": "npm test --workspace @drainguard/dashboard",
+    "dashboard:typecheck": "npm run typecheck --workspace @drainguard/dashboard",
+    "mobile:build": "npm run build --workspace @drainguard/mobile",
+    "mobile:test": "npm test --workspace @drainguard/mobile",
+    "mobile:typecheck": "npm run typecheck --workspace @drainguard/mobile",
+    "scenario:build": "npm run build --workspace @drainguard/scenario",
+    "scenario:test": "npm test --workspace @drainguard/scenario",
+    "scenario:typecheck": "npm run typecheck --workspace @drainguard/scenario"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

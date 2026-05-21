@@ -1,0 +1,71 @@
+{
+  "artifactType": "failed_provenance_attempt",
+  "phase": "Phase 7 Gemini provenance capture for DrainGuard CIRO Phase 6 outcomes",
+  "createdAt": "2026-05-18T22:17:25.820Z",
+  "credentialCheck": {
+    "source": "process.env.GOOGLE_API_KEY",
+    "status": "set",
+    "apiKeyStored": false,
+    "apiKeyPrinted": false
+  },
+  "apiProvider": "Google Generative Language API",
+  "apiEndpointFamily": "v1beta generateContent",
+  "sdkDependencyAdded": false,
+  "modelSelection": {
+    "status": "failed",
+    "latencyMs": 1246,
+    "error": {
+      "name": "Error",
+      "message": "Gemini model list failed with HTTP 403",
+      "status": 403,
+      "statusText": "Forbidden",
+      "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Gemini API has not been used in project 378041633175 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/generativelanguage.googleapis.com/overview?project=378041633175 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\",\n    \"status\": \"PERMISSION_DENIED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"SERVICE_DISABLED\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"containerInfo\": \"378041633175\",\n          \"activationUrl\": \"https://console.developers.google.com/apis/api/generativelanguage.googleapis.com/overview?project=378041633175\",\n          \"consumer\": \"projects/378041633175\",\n          \"serviceTitle\": \"Gemini API\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"Gemini API has not been used in project 378041633175 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/generativelanguage.googleapis.com/overview?project=378041633175 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\"\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Google developers console API activation\",\n            \"url\": \"https://console.developers.google.com/apis/api/generativelanguage.googleapis.com/overview?project=378041633175\"\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+    }
+  },
+  "calls": [],
+  "capturedOwnership": {
+    "simulation": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked",
+      "evidenceCallPurpose": null,
+      "modelName": null,
+      "responseId": null
+    },
+    "baseline": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked",
+      "evidenceCallPurpose": null,
+      "modelName": null,
+      "responseId": null
+    },
+    "recovery": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked",
+      "evidenceCallPurpose": null,
+      "modelName": null,
+      "responseId": null
+    },
+    "degradedMode": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked",
+      "evidenceCallPurpose": null,
+      "modelName": null,
+      "responseId": null
+    }
+  },
+  "ownershipStatusChanges": [],
+  "demoEvidenceEligible": false,
+  "exportableAsCapturedGeminiTrace": false,
+  "secretHandling": {
+    "apiKeyPersisted": false,
+    "apiKeyPrinted": false,
+    "secretHeadersStored": false,
+    "rawSecretMaterialStored": false
+  },
+  "traceUsageNotes": [
+    "A real Gemini API request was attempted using process.env.GOOGLE_API_KEY, but Google returned 403 SERVICE_DISABLED before any generateContent prompt could run.",
+    "This artifact captures interpretation ownership only; deterministic helpers remain responsible for metric arithmetic.",
+    "The scenario remains synthetic demo data and does not represent real dispatch, public alerts, or social media collection.",
+    "No API key, secret headers, or raw secret material are stored in this artifact."
+  ]
+}

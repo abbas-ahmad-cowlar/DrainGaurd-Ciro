@@ -1,0 +1,27 @@
+{
+  "name": "@drainguard/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DrainGuard CIRO scenario-bounded Next.js operations dashboard foundation.",
+  "scripts": {
+    "dev": "next dev",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json --noEmit false",
+    "test": "npm run build && node --test \"dist/src/__tests__/*.test.js\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@drainguard/agents": "0.1.0",
+    "@drainguard/contracts": "0.1.0",
+    "@drainguard/scenario": "0.1.0",
+    "next": "^16.2.6",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.8.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3"
+  }
+}

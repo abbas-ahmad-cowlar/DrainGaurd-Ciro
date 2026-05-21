@@ -1,0 +1,31 @@
+{
+  "name": "@drainguard/agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DrainGuard CIRO Phase 3 agent orchestration helpers, reasoning outputs, selectors, and trace safeguards.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./simulation": {
+      "types": "./dist/simulation/index.d.ts",
+      "default": "./dist/simulation/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @drainguard/contracts && tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"dist/__tests__/*.test.js\"",
+    "typecheck": "npm run build --workspace @drainguard/contracts && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@drainguard/contracts": "0.1.0",
+    "@drainguard/scenario": "0.1.0"
+  }
+}

@@ -1,0 +1,227 @@
+# Phase 4: Mobile Responder App — Implementation Plan
+
+## Section 1 — Goal State
+
+I am implementing the Expo React Native field responder app for DrainGuard CIRO. By the end of this phase, the mobile app must allow a field responder to:
+
+- Open a mobile-first assignment feed showing their duty context with a `Synthetic demo data` banner visible at all times.
+- Remain in an empty-assignment state before `step_007_utility_clue` — the `Verify G-10 water source` task must not appear early.
+- Receive the Antigravity-generated verification task after the utility clue step, with urgency, severity, confidence, and a single primary action.
+- Inspect the G-10 water incident with competing urban flood (probable) and water-main burst (possible/rising) hypotheses shown for the same incident — never as separate cards.
+- Update responder status through en route → on scene using the approved write boundary.
+- Submit a structured 9-field verification report through a deliberate review step.
+- See the replan confirmation showing classification shift, resource changes, corrected flood alert, utility message, heat support preserved, and selector-provided trace/action refs.
+- Review responder-relevant public alert previews with `Simulated draft, not sent` and `Human approval required` on every surface.
+- See the stale traffic degraded-mode notice (`Traffic feed stale. Using cached traffic plus field reports.`) during `step_009_traffic_stale`.
+
+The mobile-first principle is non-negotiable: the mobile app is mandatory and its field verification submission is the causal trigger for the replanning workflow. Dashboard evidence cannot substitute for this mobile loop.
+
+---
+
+## Section 2 — Architecture Approach
+
+### State Boundary
+
+I am preserving a strict read/write boundary:
+
+- **Reads**: Mobile reads from `MobileViewModel` and `MobileResponderReadModel` produced by `buildMobileViewModel(fullScenarioFixtureSet)` through `createDefaultMobileResponderReadModel()`. No mobile screen may derive classification confidence, resource allocation, simulation metrics, or action ledger state independently.
+- **Writes**: Mobile writes only `ResponderStatusUpdate` (via `createResponderStatusUpdateFromAction`) and `FieldVerificationReport` (via `createFieldVerificationReport`). These go through `createAcceptedVerificationSubmissionPayload`, which enforces the `mutates: ["ResponderStatusUpdate", "FieldVerificationReport"]` constraint.
+- **System-owned outcomes**: `accepted` and `needs_follow_up` are returned by the approved boundary/selector. No mobile control emits them directly — this is enforced by throwing on those action values in `createResponderStatusUpdateFromAction`.
+
+### Three-Layer Structure
+
+```
+Expo Router Screens (app/_layout.tsx, app/index.tsx, etc.)
+    ↓ reads from
+View-Model Adapter Layer (src/lib/view-model/mobile-view-model-adapter.ts)
+    → MobileResponderReadModel (wraps MobileViewModel + AgentTraceTimeline + EvidenceFeed)
+    ↓ reads from
+Shared Scenario/Agent Boundary (@drainguard/scenario, @drainguard/agents, @drainguard/contracts)
+```
+
+Mobile action payloads flow upward:
+```
+UI action → createResponderStatusUpdateFromAction / createFieldVerificationReport
+    → verification-submit-flow.ts (wraps in VerificationSubmissionPayload)
+    → approved state boundary (simulated sync, local state updates)
+    → postSubmitResult returned to ReplanConfirmationScreen
+```
+
+### Scenario Step Coverage
+
+The adapter exposes four canonical view states keyed to scenario step IDs:
+- `not_applicable_opening_context` — no task present, duty context only
+- `step_007_utility_clue` — task active, verification required
+- `step_008_mobile_verification` — accepted report, replan confirmation
+- `step_009_traffic_stale` — degraded mode notice active
+
+---
+
+## Section 3 — File Plan
+
+### Already Implemented (passing tests confirm)
+
+**Expo Router shell:**
+- `app/_layout.tsx` — Stack navigator, `mobileNavigationShell` initialized
+- `app/index.tsx` — Assignment feed route
+- `app/incident/[incidentId].tsx` — Incident detail route
+- `app/verification/[taskId].tsx` — Verification task route
+- `app/replan/[taskId].tsx` — Replan confirmation route
+
+**View-model adapter:**
+- `src/lib/view-model/mobile-view-model-adapter.ts` — `MobileResponderReadModel`, `createDefaultMobileResponderReadModel`, label exports
+- `src/lib/view-model/mobile-core-view-model.ts` — All screen render functions and stage types
+- `src/lib/view-model/mobile-supporting-view-model.ts` — Supporting surfaces (resources, heat, recovery, degraded, evidence refs, operational states)
+
+**Action/state layer:**
+- `src/lib/actions/mobile-write-boundary.ts` — `createResponderStatusUpdateFromAction`, `createFieldVerificationReport`, `doesReportTriggerAcceptedRecovery`, boundary enforcement
+- `src/lib/actions/verification-submit-flow.ts` — `createAcceptedVerificationSubmissionPayload`, `createEmptyVerificationDraft`, `validateVerificationFormDraft`, `createVerificationSubmissionReview`
+- `src/lib/state/mobile-local-state.ts` — Immutable local state, `saveStatusDraft`, `saveReportDraft`, `recordFieldVerificationSubmission`
+- `src/lib/state/mobile-sync-state.ts` — `createPendingSyncState`, `createFailedSyncState`
+- `src/lib/state/mobile-navigation-shell.ts` — `createMobileNavigationShell`
+
+**Components (scaffold):**
+- `src/components/assignments/AssignmentFeedScreen.tsx` — `renderAssignmentFeedScreen`
+- `src/components/assignments/AssignmentCard.tsx` — Assignment card component
+- `src/components/incidents/IncidentDetailScreen.tsx` — `renderIncidentDetailScreen`
+- `src/components/incidents/HypothesisComparison.tsx`
+- `src/components/incidents/HeatEmergencyContext.tsx`
+- `src/components/incidents/WaterMainRecoverySummary.tsx`
+- `src/components/verification/VerificationTaskScreen.tsx`
+- `src/components/verification/VerificationSubmitReview.tsx`
+- `src/components/verification/ResponderStatusControls.tsx`
+- `src/components/messages/MessageReviewScreen.ts`
+- `src/components/resources/ResourceAssignmentPanel.ts`
+- `src/components/evidence/EvidenceReferenceList.ts`
+- `src/components/degraded/DegradedModeNotice.ts`
+- `src/components/ReplanConfirmationScreen.tsx`
+- `src/components/OperationalStates.ts`
+- `src/runtime/MobileModelScreen.tsx` — Top-level wiring
+
+**Theme / accessibility:**
+- `src/theme/tokens.ts` — `mobileTheme` (8px card radius, 44px+ touch targets, semantic colors)
+- `src/lib/accessibility/labels.ts` — `mobileA11yLabels` (all required labels)
+
+**Tests (all passing):**
+- `src/__tests__/mobile-core-loop.test.ts`
+- `src/__tests__/mobile-foundation.test.ts`
+- `src/__tests__/mobile-supporting-surfaces.test.ts`
+- `src/__tests__/mobile-degraded-outcome-notice.test.ts`
+- `src/__tests__/post-submit-outcome-summary.test.ts`
+
+### Remaining Work (Implementation Tasks)
+
+The scaffolding tests pass against abstract model functions. What remains is:
+
+1. **Missing `messages/` route** — `app/messages/[incidentId].tsx` is not yet wired
+2. **`mobile-view-model-adapter.ts` label precision** — the `antigravityEvidenceLabel` must include "Gemini interpretation captured", "mobile web screenshot captured", and the remaining evidence caveat exactly as the test asserts. Currently may need verification.
+3. **Evidence manifest** — `evidence/demo/phase4_mobile_responder_evidence.md` must be created after verified browser run
+4. **Screenshots** — 6 required screenshots after verified Expo web run
+5. **Verification matrix update** — Conservative row updates for VM-001, VM-007, VM-009, VM-010, VM-016, VM-018, VM-024, VM-030–VM-032, VM-034–VM-035, VM-037, VM-039
+6. **README updates** — Root and `apps/mobile/README.md` must document mobile setup, evidence paths, and safety labels
+7. **Expo web browser verification** — Run `npx expo start --web` and walk the demo flow at 390×844 viewport
+
+---
+
+## Section 4 — Screen-by-Screen Design Decisions
+
+### Assignment Feed
+
+I designed the assignment feed to open first because the responder's operational center must be tasks, not analytics. I differentiated two states:
+
+- **Opening state** (`not_applicable_opening_context`): Shows the `Synthetic demo data` banner, responder duty context card ("No active responder assignments."), and an empty assignment list. The G-10 task is absent because `step_007_utility_clue` hasn't fired yet.
+- **Task-active state** (`step_007_utility_clue`): The `Verify G-10 water source` card appears. It's marked as agent-requested with an urgency label `verification_needed`. A heat support compact context card appears alongside it without competing for priority.
+
+Water-main burst is deliberately not a separate card. The design decision: water-main burst is a competing hypothesis _within_ the G-10 water accumulation incident. A separate card would imply a separate incident — violating the locked scenario model. The single G-10 card routes to incident detail where both hypotheses are shown.
+
+Post-verification, the same card updates to `submitted` → `accepted` and shows "Report accepted — response plan updated" with a link to replan confirmation. No new card is created.
+
+### Incident Detail
+
+I grouped evidence by source to make the contradiction visible at a glance: citizen/social posts cluster around flood language, but the `utility_report` source sits in a clearly labeled "Field/Utility" section with contrasting pipe-leakage language. This grouping makes it immediately clear _why_ verification is needed.
+
+Competing hypotheses are shown side-by-side with canonical confidence band labels (possible / probable / likely / confirmed). Before verification: urban_flood at `probable` (68–72%), water_main_burst at `possible` (48–55%). After verification: water_main_burst at `likely` or `confirmed` (85–92%), urban_flood at `possible` or low `probable` (30–55%). Both hypotheses remain visible before verification; the weaker one does not disappear.
+
+The primary CTA adapts: before verification it reads "Start Verification", during an active task it reads "Continue Verification", after acceptance it reads "Review Plan Update".
+
+### Verification Task
+
+I mapped all 9 form fields to human-readable labels while enforcing exact contract enum values on emit:
+
+| Display label | Field name | Enum mapping |
+|---|---|---|
+| "Rain runoff" | `waterSource` | `rain_runoff` |
+| "Pipe leakage" | `waterSource` | `pipe_leakage` |
+| "Drain overflow" | `waterSource` | `drain_overflow` |
+| "From pipe" | `flowDirection` | `from_pipe` |
+| "Toward drain" | `flowDirection` | `toward_drain` |
+| "Partial" | `roadBlockageLevel` | `partial` |
+| "En route" (status) | action | `en_route` |
+| "Unable to verify" | action | `unable_to_verify` |
+| "Needs follow-up" (read-only) | boundary result | `needs_follow_up` |
+
+The form blocks review submission when any required field is missing — `validateVerificationFormDraft` returns `canProceedToReview: false` with field-specific errors rendered near each field, not in a toast. Unable/delayed actions skip the full report and navigate directly to the replan confirmation with an honest "limited confidence" state.
+
+### Replan Confirmation
+
+I sourced all metric impacts from selectors rather than computing them in the UI. The screen renders `postSubmitResult` data from `renderReplanConfirmationScreen({ outcome })`. For accepted outcomes it shows:
+
+- `classification_shift`: flood confidence drop + water-main confidence rise
+- `resource_changes`: utility crew primary, rescue released/reassigned, traffic retained, heat protected
+- `alert_correction`: corrected/narrowed flood alert ref
+- `utility_message`: utility escalation message ref
+- `heat_support_preserved`: heat resource note
+
+Any simulation or baseline metric refs are shown only if returned by the selector as pending refs — I display "Outcome metrics queued for command review" if present, or label the metric evidence pending for the later simulation/dashboard phase. I never compute or hard-code numeric metric values here.
+
+For non-accepted outcomes (pending, failed, low_confidence, contradictory, unable, delayed, needs_follow_up) the screen shows an honest status and safe next step without `classification_shift` or `resource_changes` changes.
+
+### Public Alert Preview
+
+There is no send button. The `PublicAlertPreview` component renders the alert draft with a `Simulated draft, not sent` label and `Human approval required` where applicable. The responder can see the alert lifecycle state (drafted → corrected after field verification) but has no action that could imply real alert authority. This label is enforced by the `mobileA11yLabels.simulatedAlert` constant from the shared labels module — not hardcoded in each component.
+
+### Degraded Mode Notice
+
+I kept the notice compact and amber — it does not use a red error treatment that would make the app look broken. The copy reads: "Traffic feed stale. Using cached traffic plus field reports." It shows source-quality impact as a negative `confidenceImpactScore` labeled as "source quality" (not incident confidence), a freshness label, and trace/action refs where available. Verification remains usable — the notice appears as a persistent amber strip but does not block the submit controls.
+
+---
+
+## Section 5 — Evidence Approach
+
+### Verification Matrix Rows This Phase Addresses
+
+Rows to update conservatively with real mobile evidence only:
+- VM-001 (mobile app exists), VM-007 (competing hypotheses), VM-009 (mobile verification), VM-010 (field verification form), VM-016 (degraded mode mobile notice), VM-018 (synthetic label), VM-024 (public alert preview), VM-030 (mobile assignment feed), VM-031 (replan confirmation), VM-032 (responder status), VM-034 (heat context compact), VM-035 (water-main recovery), VM-037 (action ledger refs), VM-039 (verification matrix honesty)
+
+Mobile-facing partial evidence (partial updates only):
+- VM-006 (agent verification task — mobile renders it but agent execution is planned/captured), VM-011–VM-013 (resource allocation — mobile shows responder view only), VM-019 (alert sequencing — mobile shows awareness only), VM-040 (robustness — mobile degraded notice is real evidence)
+
+Rows not updated by this phase:
+- VM-038 (final submission), all dashboard/simulation/baseline rows, final demo video rows
+
+### Evidence Artifacts (Created After Real Verification)
+
+The following screenshots are produced only after the Expo web verification walk-through:
+- `evidence/screenshots/phase4_mobile_assignment_opening.png` — Opening state at `not_applicable_opening_context`
+- `evidence/screenshots/phase4_mobile_assignment_task_active.png` — Task-active state at `step_007_utility_clue`
+- `evidence/screenshots/phase4_mobile_incident_detail.png` — Both hypotheses visible, before verification
+- `evidence/screenshots/phase4_mobile_verification_task.png` — 9-field form plus submit review
+- `evidence/screenshots/phase4_mobile_replan_confirmation.png` — Accepted replan with all consequence fields
+- `evidence/screenshots/phase4_mobile_degraded_notice.png` — Stale traffic notice at `step_009_traffic_stale`
+
+The evidence manifest header must state: `Blueprint Phase 4 mobile responder evidence, produced by implementing phase5.md`
+
+---
+
+## Section 6 — Open Questions
+
+None. All required selectors, contracts, and scenario engine outputs are confirmed present from prior phases:
+
+- `@drainguard/contracts` — All schemas, enums, and validation functions are built and exported
+- `@drainguard/scenario` — `buildMobileViewModel`, `fullScenarioFixtureSet`, all canonical fixtures, all step ids available
+- `@drainguard/agents` — `createTraceTimeline`, `selectMobileEvidenceFeed`, `buildPhase6SimulationBaselineOutcomes` available
+- `apps/mobile` — Scaffold is in place with 5 passing test files covering the full core loop, foundation, supporting surfaces, degraded notices, and post-submit outcomes
+- Active package manager: **npm** (confirmed from root `package.json`, no `yarn.lock` or `pnpm-lock.yaml`)
+- No Phase 4 carry-forward constraints block mobile selectors, trace refs, action ledger refs, or provenance labels
+
+No blockers prevent execution.

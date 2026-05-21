@@ -1,0 +1,145 @@
+# Phase 3 — Antigravity Agent Orchestration & Trace Timeline: Implementation Plan
+
+**Phase file:** `planning/phases/phase4.md`  
+**Blueprint phase:** Phase 3: Antigravity agent orchestration and trace timeline  
+**Package:** `@drainguard/agents` under `packages/agents/`
+
+---
+
+## 1. Goal
+
+My goal in this phase is to implement the full Antigravity orchestration layer for DrainGuard CIRO — the bridge between the deterministic scenario engine (which produces signals and state) and the agentic evidence that makes the system genuinely intelligent in the eyes of a judge.
+
+By the end of this phase, every major decision in the demo — why the system classified G-10 as probable flood, how it balanced resources across two simultaneous crises, why it requested a field responder, how it adapted after mobile verification, how it handled stale traffic — must be backed by a traceable `AgentRun` → `AgentOutput` → `AgentTraceEvent` chain, linked to canonical action ledger entries.
+
+The mobile app and dashboard built in later phases must never invent their own explanation trails. They should render the evidence this phase produces.
+
+---
+
+## 2. Architecture Approach
+
+### The fundamental contract
+
+This phase sits between two clean boundaries:
+
+- **Upstream:** the scenario engine (`@drainguard/scenario`) emits deterministic `ScenarioEngineRun` snapshots with object refs. The agent layer reads these — it never owns signal streams, never advances scenario timing, never emits mock streams.
+- **Downstream:** mobile and dashboard consume canonical `AgentRun`, `AgentOutput`, `AgentTraceEvent`, and `ActionLedgerEntry` records through evidence feed selectors. They never construct explanation trails themselves.
+
+### Executor mode separation
+
+The most important architectural decision I made was building three completely separate executor adapters:
+
+| Executor | Purpose | Allowed in evidence export |
+|---|---|---|
+| `antigravity-executor` | Live Antigravity/Gemini-backed LLM calls | ✅ when real run |
+| `captured-replay-executor` | Replays real prior Antigravity runs | ✅ when replay is real |
+| `test-only-executor` | Unit tests and local validation only | ❌ never |
+
+This separation is non-negotiable. The test-only executor runs during `npm test`. Its outputs are structurally identical to real outputs but carry `provenance: deterministic_helper` and `testOnly: true`. The export pipeline refuses to write test-only rows to `evidence/traces/`. The verification matrix refuses to be updated based on test-only evidence.
+
+### State routing
+
+Agent outputs are **evidence and proposals**, not a second state store. When an agent output causes a state change — reclassifying an incident, releasing a resource, correcting an alert — that change is routed through the `AgentStateDeltaPackage` and linked to an action ledger entry. The agent layer never directly mutates the shared fixture state.
+
+---
+
+## 3. The Six-Agent Design
+
+I locked in the six approved agents and designed each one to own a precise, non-overlapping slice of the demo story.
+
+### Why six and not more or fewer?
+
+- **Fewer** would mean one agent doing classification *and* allocation — its trace rows would be ambiguous to a judge trying to understand which reasoning step caused which decision.
+- **More** would mean inventing new agent roles not in the locked decisions, which could fragment the trace timeline and confuse evidence attribution.
+
+Six agents gives one agent per major decision type: observe/fuse → classify → assess severity → allocate → communicate → verify/recover/robustness. Every canonical scenario step maps to at least one of these.
+
+### Key design decisions per agent
+
+**Signal Fusion Agent**
+The trickiest constraint here is the `signal_fusion` output type lock. This agent may only emit outputs with `outputType: "signal_fusion"` — never `classification`, never `severity`. The trace validation rejects any Signal Fusion trace row whose `agentOutputIds` don't point to contract-valid `signal_fusion` outputs. I built this as an explicit validation gate in `trace-validation.ts` rather than relying on runtime convention.
+
+The clinic/call encoding decision: `step_005_heat_signal` uses `source: "citizen_social"` with `payload.signalSubtype = "clinic_call"`. The Signal Fusion agent must not treat this as a new source type. I encoded this as a named constant in the role definition and a contract test that rejects any `clinic_call` top-level source enum.
+
+**Classification & Confidence Agent**
+The core constraint: the G-10 water incident must hold both `urban_flood` and `water_main_burst` as live competing hypotheses until accepted mobile verification. The agent must not "pick a winner" prematurely. I modeled this by requiring that every classification output include a `confidenceDelta` that shows both hypotheses' scores, and that `likely` or `confirmed` water-main labels cannot appear before `step_008_mobile_verification` resolves.
+
+**Severity & Evolution Agent**
+Key decision: I separated severity ownership from metric arithmetic. The agent reviews assumptions and owns interpretation. Deterministic helpers compute the numbers. This lets the simulation phase (Phase 6) use the same helper functions for its metric table, with the agent's `assumptionRefs` pointing to the reviewed inputs.
+
+**Resource Allocation Agent**
+The multi-crisis trade-off is this agent's defining moment. I required it to compare exactly three candidate plans and always include a `resourceTradeOff` field. The allocation that doesn't send everything to the dramatic water incident — protecting heat resources — is the demo's proof that the system is making genuinely constrained, reasoned decisions.
+
+**Communication & Alert Sequencing Agent**
+The key design choice was making the staged-vs-broadcast comparison explicit in the trace row. A judge reading the evidence should see "we considered broadcasting immediately, chose staged delivery to zone G-10 first because road congestion would compound the alert, and retained the option to broadcast if severity escalates." That reasoning chain lives in the trace, not in the UI copy.
+
+**Verification, Recovery & Robustness Agent**
+This agent owns the demo's hinge moment. Its `adapt` trace event at `step_008_mobile_verification` is the one row in the timeline that links everything together: the responder's report changes classification, which changes allocation, which changes the alert, which links to the utility ticket and the action ledger correction entries. I designed this agent to produce multiple output types in sequence at that step — `verification_task`, `recovery`, `classification` (adapt), `allocation` (adapt), `alert_sequence` (adapt) — so the evidence timeline shows the full cascading consequence of one field report.
+
+---
+
+## 4. Trace Contract Enforcement
+
+The hardest part of this phase was not writing the agents — it was enforcing the trace contract hard enough that no future phase could sneak in fake evidence.
+
+### Tool-call ref policy
+
+State-changing outputs require `toolCallRefs`. I defined "state-changing" explicitly in `tool-call-policy.ts`:
+
+- Creates or updates an `ActionLedgerEntry`
+- Changes an incident lifecycle state
+- Changes classification confidence
+- Changes severity
+- Changes resource allocation
+- Drafts, updates, narrows, or retracts a `PublicAlert` or `StakeholderMessage`
+- Creates a `FieldVerificationTask`
+- Changes degraded mode state
+- Exports evidence
+
+Pure `observe`, `reason`, and `evaluate` outputs that reference only existing objects without changing them may use `noToolCallReason` — but the reason string is validated. "Not needed" and "no tool available" are rejected. A valid reason must state which specific existing objects were only observed or evaluated.
+
+### Raw trace ref policy
+
+`rawTraceRef` on an `AgentRun` or `AgentTraceEvent` may only point to a real live Antigravity log, a real captured replay artifact, or an in-test fixture reference. I built the validator to reject any `rawTraceRef` string that matches test fixture patterns when the run's `testOnly` flag is false and `provenance` is `antigravity_generated`.
+
+### Export gate
+
+`trace-export.ts` runs a full validation pass before writing anything to `evidence/traces/`. Any single invalid row aborts the export. This prevents partial fake evidence from accumulating.
+
+---
+
+## 5. Simulation & Baseline Ownership
+
+This phase implements the Antigravity ownership layer for simulation and baseline — it does not implement the metric computation engine (that belongs to Phase 6).
+
+**For simulation:** the responsible agent for a given step reviews what action is being simulated, checks the assumptions (affected population, severity, confidence, duration), and links helper metric refs via `AgentOutput.metricComputationRefs`. The deterministic helpers compute the numbers. The agent owns the interpretation and assumption review.
+
+**For baseline:** the Verification/Recovery/Robustness Agent owns the fairness explanation. It must explicitly state: same input signals, same resource pool, same zone model, same metric definitions, same field verification signal. And it must state that the 45-minute correction delay is an *assumed* scenario parameter, not a measured real-world claim. This wording is validated — the baseline ownership test checks for both "same" and "step_008_mobile_verification" in the fairness summary.
+
+---
+
+## 6. Evidence Approach
+
+### Verification matrix rows this phase addresses
+
+VM-002, VM-003, VM-005 through VM-023, VM-030 through VM-034, VM-040.
+
+The matrix is updated only for rows backed by real agent orchestration or captured Antigravity traces. I did not update any UI, final demo, or Phase 6 metric rows.
+
+### Evidence artifacts produced
+
+- `evidence/demo/phase3_agent_orchestration_evidence.md` — what was implemented, which commands ran, which executor mode was used, whether trace export succeeded, provenance labels applied
+- `evidence/traces/antigravity_trace_sr_dg_demo_001.json` — exported only when backed by live or real captured Antigravity run evidence
+
+### Blocked evidence path
+
+If live Antigravity execution and real captured replay are both unavailable after implementation, the orchestration code and tests are complete but evidence remains blocked. In that case:
+- `evidence/demo/reduced_evidence_approval.md` must be created with approval date, limitation, affected VM rows, allowed README wording, fallback artifact paths, and recommendation for submission.
+- Matrix rows that require real Antigravity traces remain at their pre-phase status.
+- README describes the implementation capability without claiming succeeded live evidence.
+
+---
+
+## 7. Open Questions
+
+None. All contracts, schemas, scenario engine outputs, and canonical step IDs are confirmed from prior phases. All six agent roles are locked in `context.md` DG-D009. The executor adapter boundary is clear. No blockers prevent execution.

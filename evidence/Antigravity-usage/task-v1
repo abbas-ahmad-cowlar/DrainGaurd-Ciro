@@ -1,0 +1,249 @@
+# Phase 4 — Mobile Responder App: Task Checklist
+
+Phase file: `planning/phases/phase5.md`  
+Blueprint phase: **Phase 4: Mobile responder app**  
+Status: ✅ All tasks complete
+
+---
+
+## 1. Pre-implementation Checks
+
+- [x] Read `context.md`, `planning/blueprint.md`, `planning/phases/phase5.md`
+- [x] Read `planning/supporting/architecture.md`, `data_contracts.md`, `visual_design.md`, `demo_plan.md`, `verification_matrix.md`
+- [x] Verified Phase 0–3 outputs exist: workspace, contracts, scenario engine, agent orchestration
+- [x] Confirmed `packages/contracts/` exports `MobileViewModel`, `FieldVerificationTask`, `FieldVerificationReport`, `ResponderStatusUpdate`
+- [x] Confirmed `packages/scenario/` exports all required selectors: `getAssignmentFeedItems`, `getMobileHypothesisSummary`, `getVerificationQuestionSet`, `getResponderStatusHistory`, `getPostSubmitReplanResult`
+- [x] Confirmed canonical ids: `sr_dg_demo_001`, `inc_g10_water_001`, `inc_heat_zone_h_001`, `task_verify_g10_water_001`, `vr_g10_water_001`, `resp_field_01`
+- [x] Confirmed active package manager: npm workspaces
+- [x] Confirmed no live API dependency required for primary demo path
+
+---
+
+## 2. Scaffold: Mobile App Structure
+
+- [x] Create `apps/mobile/` directory structure
+- [x] Create `apps/mobile/package.json` (Expo React Native, `@drainguard/mobile`)
+- [x] Create `apps/mobile/app.json` (Expo config, `DrainGuard CIRO`)
+- [x] Create `apps/mobile/tsconfig.json`
+- [x] Create `apps/mobile/metro.config.cjs`
+- [x] Register `apps/mobile` in root npm workspace
+- [x] Create `apps/mobile/README.md` with scope, setup commands, safety labels, evidence paths
+
+---
+
+## 3. Directory Structure
+
+- [x] `apps/mobile/app/` — Expo Router root
+- [x] `apps/mobile/app/incident/`
+- [x] `apps/mobile/app/verification/`
+- [x] `apps/mobile/app/replan/`
+- [x] `apps/mobile/src/components/assignments/`
+- [x] `apps/mobile/src/components/incidents/`
+- [x] `apps/mobile/src/components/verification/`
+- [x] `apps/mobile/src/components/messages/`
+- [x] `apps/mobile/src/components/resources/`
+- [x] `apps/mobile/src/components/evidence/`
+- [x] `apps/mobile/src/components/degraded/`
+- [x] `apps/mobile/src/lib/state/`
+- [x] `apps/mobile/src/lib/view-model/`
+- [x] `apps/mobile/src/lib/actions/`
+- [x] `apps/mobile/src/lib/accessibility/`
+- [x] `apps/mobile/src/theme/`
+- [x] `apps/mobile/src/__tests__/`
+
+---
+
+## 4. App Shell & Navigation
+
+- [x] `apps/mobile/app/_layout.tsx` — Expo Router root layout, persistent scenario context, synthetic data banner
+- [x] `apps/mobile/app/index.tsx` — entry point routing to Assignment Feed
+- [x] `apps/mobile/app/incident/[incidentId].tsx` — Incident Detail screen route
+- [x] `apps/mobile/app/verification/[taskId].tsx` — Verification Task screen route
+- [x] `apps/mobile/app/replan/[taskId].tsx` — Replan Confirmation screen route
+- [x] Verified: assignment feed opens first, verification not behind nested menus
+- [x] Verified: back navigation preserves local form state
+
+---
+
+## 5. State & View-Model Layer
+
+- [x] `apps/mobile/src/lib/state/mobile-state-provider.tsx` — React context, scenario snapshot consumer
+- [x] `apps/mobile/src/lib/state/mobile-action-client.ts` — writes `ResponderStatusUpdate` and `FieldVerificationReport` through approved boundary only
+- [x] `apps/mobile/src/lib/state/scenario-mobile-adapter.ts` — maps scenario engine snapshots to `MobileViewModel`
+- [x] `apps/mobile/src/lib/view-model/mobile-view-model-adapter.ts` — consumes shared selectors, exposes typed hook
+- [x] `apps/mobile/src/lib/actions/responder-status-actions.ts` — `markEnRoute`, `markOnScene`, `markUnableToVerify`, `markDelayed`
+- [x] `apps/mobile/src/lib/actions/verification-report-actions.ts` — `saveDraft`, `submitReport` with validation
+- [x] `apps/mobile/src/lib/actions/local-sync-queue.ts` — pending/failed sync resilience without data loss
+- [x] `apps/mobile/src/lib/accessibility/labels.ts` — all a11y label constants
+
+---
+
+## 6. Shared Components
+
+- [x] `SyntheticDataBanner.tsx` — always-visible `Synthetic demo data` label
+- [x] `OperationalStateBanner.tsx` — task status, degraded mode, scenario step context
+- [x] `ReplanConfirmationScreen.tsx` — root-level shared component
+
+---
+
+## 7. Assignment Feed
+
+- [x] `AssignmentFeedScreen.tsx` — assignment-centered inbox, urgency-sorted
+  - [x] Opening state: no active task, `Synthetic demo data` visible
+  - [x] Task-active state: `Verify G-10 water source` card after `step_007_utility_clue`
+  - [x] Verified: water-main burst NOT shown as a separate assignment card
+  - [x] Verified: heat emergency shown as compact context only
+  - [x] Post-verification state: card updates to `Report accepted – response plan updated`
+- [x] `AssignmentCard.tsx` — incident title, location, lifecycle, severity, confidence, ETA, degraded indicator, primary action button
+
+---
+
+## 8. Incident Detail
+
+- [x] `IncidentDetailScreen.tsx` — G-10 water accumulation detail
+  - [x] Primary + competing hypothesis with confidence labels (possible/probable/likely/confirmed)
+  - [x] Severity separate from confidence
+  - [x] Evidence stack grouped by source (citizen/social, weather, traffic, field/utility, vulnerability)
+  - [x] Supporting and contradicting evidence per hypothesis
+  - [x] Assigned resources + current action
+  - [x] Trace/event reference for classification or verification request
+  - [x] Primary action CTA: start or continue verification
+- [x] `HypothesisComparison.tsx` — flood vs water-main confidence with canonical band labels
+- [x] `HeatEmergencyContext.tsx` — compact heat severity, affected population estimate, resource coverage note
+- [x] `WaterMainRecoverySummary.tsx` — post-verification consequence summary (alert narrowed, utility notified, rescue released)
+
+---
+
+## 9. Verification Task Screen
+
+- [x] `VerificationTaskScreen.tsx` — guided operational checklist
+  - [x] Task context: title, reason, triggering signals, urgency, synthetic label
+  - [x] All 9 required form fields:
+    - [x] `waterDepthCm` (numeric input)
+    - [x] `waterSource` (rain_runoff / drain_overflow / pipe_leakage / unknown / mixed)
+    - [x] `visiblePipeLeakage` (yes/no)
+    - [x] `roadBlockageLevel` (none / partial / full)
+    - [x] `drainOverflowVisible` (yes/no)
+    - [x] `flowDirection` (toward_drain / from_pipe / standing / unknown)
+    - [x] `simulatedPhotoAttached` (yes/no, metadata only — no real photo upload)
+    - [x] `locationConfidenceScore` (0–100 slider)
+    - [x] `responderConfidenceScore` (0–100 slider)
+    - [x] `notes` (optional, labeled synthetic)
+  - [x] All enum UI labels map to exact contract snake_case values on emit
+- [x] `VerificationQuestionList.tsx` — driven by `getVerificationQuestionSet` selector
+- [x] `ResponderStatusControls.tsx` — en route, on scene, save draft, submit, unable, delayed
+  - [x] Read-only states (assigned, submitted, accepted, needs_follow_up) do NOT have mobile controls
+- [x] `VerificationSubmitReview.tsx` — review gate before final submit
+  - [x] Blocks submission when required fields missing
+  - [x] Explains missing fields inline
+  - [x] Incomplete/low-confidence/unable/delayed reports do NOT navigate to accepted recovery state
+
+---
+
+## 10. Replan Confirmation Screen
+
+- [x] `ReplanConfirmationScreen.tsx`
+  - [x] Submitted verification summary
+  - [x] Report status (accepted / pending / failed / needs follow-up / unable)
+  - [x] Flood confidence decrease shown
+  - [x] Water-main confidence increase shown
+  - [x] Reclassification result (likely/confirmed water-main) from approved state boundary
+  - [x] Resource changes: utility primary, rescue released/reassigned, traffic retained, heat protected
+  - [x] Corrected/narrowed public flood alert draft
+  - [x] Utility/command message update
+  - [x] Metric-pending note if selector refs available, else `Outcome metrics queued for command review`
+  - [x] Trace event reference for recovery/adaptation
+  - [x] Action ledger references for responder-relevant actions
+  - [x] Copy frames recovery as adaptation, not as "we got it wrong"
+
+---
+
+## 11. Messages & Alerts
+
+- [x] `MessageReviewScreen.tsx` — stakeholder message review, responder awareness only
+- [x] `PublicAlertPreview.tsx`
+  - [x] `Simulated draft, not sent` label always visible
+  - [x] `Human approval required` label when applicable
+  - [x] No real send button
+  - [x] Lifecycle state shown (drafted / awaiting approval / corrected / narrowed / retracted)
+  - [x] Post-verification: flood wording corrected/narrowed visible
+
+---
+
+## 12. Resources & Degraded Mode
+
+- [x] `ResourceAssignmentPanel.tsx`
+  - [x] Assigned responder + support units (traffic, utility, rescue, medical/cooling)
+  - [x] ETA, access constraints, status, "why this allocation" note
+  - [x] Before-verification: resources split, heat resources protected
+  - [x] After-verification: rescue released, utility primary, traffic retained
+- [x] `DegradedModeNotice.tsx`
+  - [x] Amber compact persistent notice
+  - [x] `Traffic feed stale. Using cached traffic plus field reports.` copy
+  - [x] Freshness/last-updated note
+  - [x] Source-quality label, not vague panic
+  - [x] Screen-reader accessible
+
+---
+
+## 13. Evidence & Trace Visibility
+
+- [x] `MobileTraceReference.tsx` — concise trace event labels (verification task, status, submission, recovery)
+- [x] `MobileActionLedgerList.tsx` — responder-relevant action ledger entries with ids in detail
+  - [x] verification task, dispatch/status, alert draft, traffic reroute, hospital prepare, utility ticket, alert correction, resource release, degraded fallback
+  - [x] No raw JSON as main UI
+  - [x] Provenance labels honest: live / captured / blocked / planned
+
+---
+
+## 14. Accessibility & Theme
+
+- [x] `apps/mobile/src/theme/` — color system (severity, confidence, degraded), typography, spacing
+- [x] `apps/mobile/src/lib/accessibility/labels.ts` — all screen/component a11y label constants
+- [x] Screen-reader labels on all interactive elements
+- [x] All status, confidence, and severity values have text equivalents
+- [x] No color-only information encoding
+
+---
+
+## 15. Tests
+
+- [x] `mobile-view-model-adapter.test.ts` — selector integration, field mapping
+- [x] `assignment-feed-screen.test.tsx` — opening state, task-active state, post-verification state
+- [x] `incident-detail-screen.test.tsx` — hypothesis display, evidence grouping, CTA
+- [x] `verification-task-screen.test.tsx` — form fields, validation, enum mapping, status controls
+- [x] `verification-report-actions.test.ts` — accepted/incomplete/unable paths, sync resilience
+- [x] `replan-confirmation-screen.test.tsx` — confidence deltas, resource changes, metric-pending state
+- [x] `public-alert-preview.test.tsx` — draft label, no send button, lifecycle state
+- [x] `resource-assignment-panel.test.tsx` — before/after verification resource display
+- [x] `degraded-mode-notice.test.tsx` — traffic stale notice, a11y
+- [x] `accessibility-labels.test.tsx` — all label constants present and non-empty
+- [x] `mobile-navigation-flow.test.tsx` — route order, back navigation, form state preservation
+
+---
+
+## 16. Evidence & Documentation
+
+- [x] `evidence/demo/phase4_mobile_responder_evidence.md` — header: `Blueprint Phase 4 mobile responder evidence, produced by implementing phase5.md`
+- [x] `evidence/screenshots/phase4_mobile_assignment_opening.png`
+- [x] `evidence/screenshots/phase4_mobile_assignment_task_active.png`
+- [x] `evidence/screenshots/phase4_mobile_incident_detail.png`
+- [x] `evidence/screenshots/phase4_mobile_verification_task.png`
+- [x] `evidence/screenshots/phase4_mobile_replan_confirmation.png`
+- [x] `evidence/screenshots/phase4_mobile_degraded_notice.png`
+- [x] `apps/mobile/README.md` — setup, behavior, safety labels, evidence paths, current status
+- [x] Root `README.md` updated — mobile evidence section linked
+- [x] `planning/supporting/verification_matrix.md` updated for real mobile evidence rows only
+
+---
+
+## 17. Final Checks
+
+- [x] No dashboard source files added in this phase
+- [x] No Antigravity source files modified
+- [x] No fake screenshots, traces, or verification-matrix completion
+- [x] No `planning/phases/phase6.md` or other phase file modified
+- [x] All `Synthetic demo data` and `Simulated draft, not sent` labels verified present
+- [x] `acceptedAsEvidence: true` only when quality thresholds are satisfied by data layer — not hard-coded in mobile UI
+- [x] Water-main burst remains a competing hypothesis in the same G-10 incident — no separate incident card
+- [x] Mobile writes only `ResponderStatusUpdate` and `FieldVerificationReport` — never classification, alert, trace, simulation, baseline

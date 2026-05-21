@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.*
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Expo / React Native
+.expo/
+.expo-shared/
+android/
+ios/
+
+# Next.js / web builds
+.next/
+out/
+
+# Build and cache outputs
+dist/
+build/
+coverage/
+.turbo/
+.cache/
+.parcel-cache/
+.vite/
+tmp/
+temp/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large raw recordings and captures
+*.mp4
+*.mov
+*.webm
+recordings/raw/
+captures/raw/
+evidence/demo/raw/
+evidence/screenshots/raw/
+

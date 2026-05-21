@@ -1,0 +1,32 @@
+{
+  "name": "@drainguard/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local DrainGuard CIRO command server for shared dashboard and mobile scenario state.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @drainguard/scenario && tsc -p tsconfig.json",
+    "dev": "npm run build && node dist/index.js",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test \"dist/__tests__/*.test.js\"",
+    "typecheck": "npm run build --workspace @drainguard/scenario && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@drainguard/contracts": "0.1.0",
+    "@drainguard/scenario": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.8.0"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "artifactType": "failed_provenance_attempt",
+  "phase": "Phase 7 Gemini provenance capture attempt for Phase 6 closeout evidence",
+  "createdAt": "2026-05-19T03:02:04.8212880+05:00",
+  "apiProvider": "Google Gemini API",
+  "credentialCheck": {
+    "source": "process.env.GOOGLE_API_KEY",
+    "status": "missing",
+    "apiKeyStored": false,
+    "apiKeyPrinted": false
+  },
+  "minimalApiCall": {
+    "attempted": false,
+    "status": "blocked",
+    "errorClass": "MissingEnvironmentVariable",
+    "errorStatus": "GOOGLE_API_KEY_MISSING",
+    "message": "process.env.GOOGLE_API_KEY was not set in the local environment, so no Google Gemini API request was made."
+  },
+  "sdkDependencyAdded": false,
+  "secretHandling": {
+    "apiKeyPersisted": false,
+    "secretHeadersStored": false,
+    "rawSecretMaterialStored": false
+  },
+  "intendedPromptPurposes": [
+    {
+      "purpose": "minimal Gemini connectivity check",
+      "status": "blocked_not_sent",
+      "modelName": null,
+      "responseText": null,
+      "responseJson": null
+    },
+    {
+      "purpose": "simulation assumption review",
+      "status": "blocked_not_sent",
+      "modelName": null,
+      "responseText": null,
+      "responseJson": null
+    },
+    {
+      "purpose": "baseline fairness interpretation",
+      "status": "blocked_not_sent",
+      "modelName": null,
+      "responseText": null,
+      "responseJson": null
+    },
+    {
+      "purpose": "recovery interpretation",
+      "status": "blocked_not_sent",
+      "modelName": null,
+      "responseText": null,
+      "responseJson": null
+    },
+    {
+      "purpose": "degraded-mode interpretation",
+      "status": "blocked_not_sent",
+      "modelName": null,
+      "responseText": null,
+      "responseJson": null
+    }
+  ],
+  "ownershipStatusChanges": [],
+  "ownershipStatus": {
+    "simulation": "blocked_pending_google_api_key",
+    "baseline": "blocked_pending_google_api_key",
+    "recovery": "blocked_pending_google_api_key",
+    "degradedMode": "blocked_pending_google_api_key"
+  },
+  "demoEvidenceEligible": false,
+  "exportableAsCapturedGeminiTrace": false,
+  "notes": [
+    "This artifact records a failed provenance capture attempt only.",
+    "It is not an AgentRun, AgentOutput, Antigravity trace, screenshot, recording, or captured Gemini response.",
+    "Do not use it to mark Antigravity/Gemini ownership as live or captured."
+  ]
+}

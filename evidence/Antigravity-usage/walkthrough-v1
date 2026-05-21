@@ -1,0 +1,119 @@
+# DrainGuard CIRO — Planning Walkthrough
+
+**Project:** DrainGuard CIRO  
+**Hackathon:** #AISeekho 2026 — Google Antigravity Hackathon  
+**Challenge:** Challenge 3 — Crisis Intelligence & Response Orchestrator (CIRO)  
+**Planning completed:** 2026-05-17  
+
+---
+
+## Overview
+
+This document walks through the full planning journey for DrainGuard CIRO — from the initial challenge selection all the way through a complete, audited, phase-by-phase execution plan that is ready for implementation. It covers what was decided, what was designed, what was planned, and why every major choice was made the way it was.
+
+---
+
+## Stage 1 — Challenge Selection & Idea Discovery
+
+The starting point was the #AISeekho 2026 hackathon brief, co-organized by InnoVista, Telenor Pakistan, Google for Developers, and the Ministry of IT & Telecom. The challenge required building an **Agentic AI solution using Google Antigravity** — specifically one that could observe, reason, decide, act, evaluate, and adapt.
+
+Challenge 3, **Crisis Intelligence & Response Orchestrator (CIRO)**, was selected. The CIRO challenge asks for a system that:
+
+- Fuses multiple incoming signals about a developing crisis.
+- Detects the crisis type and predicts its severity.
+- Allocates constrained response resources across competing incidents.
+- Coordinates stakeholders through staged communications.
+- Simulates response actions and their expected outcomes.
+- Recovers from false alarms, missed detections, and conflicting data.
+
+The selected challenge was locked before any design work began. Challenge selections are final per the hackathon rules.
+
+---
+
+## Stage 2 — Idea Brainstorming & Direction Selection
+
+Four strong idea directions were developed for the CIRO challenge and then **combined into one coherent product story**:
+
+1. **Urban Flood vs Water-Main Burst Detection** — a system that can tell the difference between surface flooding and a broken water main causing localized water accumulation.
+2. **Flood + Heat Dual-Crisis Orchestrator** — managing two simultaneous but different crises with shared, limited resources.
+3. **Public Alert Sequencer** — staging public communications zone by zone to avoid congestion and panic rather than broadcasting blindly.
+4. **Responder Pocket Command App** — a mobile app giving a field responder real-time assignments, incident context, and the ability to submit structured field verification.
+
+The decision was made not to build four separate products. All four ideas were fused into **one polished operational story** — **DrainGuard CIRO**.
+
+---
+
+## Stage 3 — Decision Architecture
+
+Before a single line of the blueprint was written, every major variable in the project was turned into an explicit, documented decision. This is the most important planning discipline: no assumption travels silently into the build.
+
+**32 decisions were made and locked** across 10 categories:
+
+| Category | Examples |
+|---|---|
+| Product Scope | Focused scenario simulator — not a production platform |
+| Demo Location & Scenario | Islamabad G-10 + anonymized synthetic heat zone |
+| Users & Roles | Field responder (mobile) + command coordinator (dashboard) |
+| Mobile App | Mandatory, central — responder pocket command app |
+| Dashboard | Option C: full ops visibility, bounded to the demo scenario |
+| Signal Sources & Data | 5 mock streams; deterministic synthetic backbone |
+| AI / Agent Architecture | 6 focused Antigravity agents with named responsibilities |
+| Resources, Allocation & Alerts | Candidate plan comparison; staged alert drafts with approval |
+| Simulation & Evidence | Compact before/after metrics; rule-based baseline comparison |
+| UX, Stack & Deliverables | Calm operational style; Expo + Next.js; Antigravity traces |
+
+Every decision record includes available options, the recommended option, the reasoning, the risks of that choice, and the final selected status. All 32 decisions are `locked` — they do not get relitigated by implementation agents.
+
+Key decisions that shaped everything downstream:
+
+- **DG-D001** established that this is a *focused scenario simulator*, not a citywide production platform. This kept the project hackathon-doable.
+- **DG-D006** selected Option C (full operations dashboard), meaning the dashboard provides full visibility over the demo scenario — not a minimal companion widget, and not a citywide all-hazards platform.
+- **DG-D009** locked in six named Antigravity agents: Signal Fusion, Classification & Confidence, Severity & Evolution, Resource Allocation, Communication & Alert Sequencing, and Verification/Recovery/Robustness.
+- **DG-D018** locked the water-main burst as a *competing hypothesis for the same incident*, not a separate incident. This is the core tension that drives the demo story.
+- **DG-D014** locked public alerts as *staged simulated drafts requiring human approval* — never real broadcasts.
+
+---
+
+## Stage 4 — Blueprint
+
+With decisions locked, the blueprint was written. It is the authoritative high-level product scope document. Nothing in the implementation may contradict it.
+
+**File:** `planning/blueprint.md` (72 KB, ~1006 lines)
+
+The blueprint covers:
+
+- **Product thesis** — one-line summary of what DrainGuard CIRO is and does.
+- **Hackathon alignment** — how each judging criterion is addressed.
+- **Core demo scenario** — the 18-step story from first water report to final baseline comparison.
+- **In-scope and out-of-scope feature lists** — exact boundaries preventing scope creep.
+- **Functional requirements** — what the system must be able to do.
+- **Non-functional and evidence requirements** — reliability, trace quality, demo recording readiness.
+- **Mobile app requirements** — screen-by-screen obligations, the verification evidence gate.
+- **Dashboard requirements and boundaries** — three-view grouping (Operations / Decisions / Evidence).
+- **Signal sources and scenario schedule** — a table mapping each of 9 scenario steps to source, required fields, and expected effect.
+- **Agent architecture and trace contract** — per-agent table of observed inputs, reasoning outputs, action outputs, evaluation/adaptation, and required UI evidence.
+- **Incident lifecycle** — 9 states from `detected` through `resolved`.
+- **Resource allocation workflow** — three candidate plans, scoring factors, post-verification reallocation rules.
+- **Public alert sequencing workflow** — zone model, alert lifecycle, sequencing rules, safety override.
+- **Field verification workflow** — task states, required report quality fields, confidence gating.
+- **False-positive recovery** — the full 10-step correction sequence after water-main verification.
+- **Heat emergency workflow** — how the second incident influences allocation and evidence.
+- **Water-main burst confidence thresholds** — `possible` / `probable` / `likely` / `confirmed` bands with exact numeric gates.
+- **Before/after simulation requirements** — metric definitions, ownership rules, action ledger obligations.
+- **Stakeholder notification requirements** — all 6 template types across initial / updated / recovery variants.
+- **Robustness and degraded-mode requirements** — stale traffic as the featured scenario plus 3 secondary robustness fixture IDs.
+- **Baseline comparison requirements** — same-input fairness rules, required comparison columns, Antigravity ownership of the fairness interpretation.
+- **Privacy and safety requirements** — synthetic-data-only rules, required UI labels.
+- **Visual and UX direction** — calm operational crisis command style, color semantics, visual hierarchy.
+- **Technical architecture overview** — 10 high-level modules and the data flow narrative.
+- **Phase list** — 8 implementation phases.
+
+The blueprint was audited **twice** by independent auditors before any phase planning began. All findings were remediated before phase expansion was authorized.
+
+---
+
+## Stage 5 — Supporting Documents
+
+Five specialized planning documents were created before phase plans were written. These documents prevent implementation agents from inventing incompatible assumptions.
+
+---

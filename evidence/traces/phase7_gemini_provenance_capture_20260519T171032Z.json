@@ -1,0 +1,316 @@
+{
+  "artifactType": "partial_gemini_provenance_attempt",
+  "phase": "Phase 7 Gemini provenance remediation for DrainGuard CIRO Phase 6 outcomes",
+  "createdAt": "2026-05-19T17:10:32.489Z",
+  "credentialCheck": {
+    "source": "process.env.GOOGLE_API_KEY",
+    "status": "set",
+    "apiKeyStored": false,
+    "apiKeyPrinted": false
+  },
+  "apiProvider": "Google Generative Language API",
+  "apiEndpointFamily": "v1beta generateContent",
+  "sdkDependencyAdded": false,
+  "modelSelection": {
+    "status": "fixed_model_used_without_model_list",
+    "selectedModelName": "models/gemini-2.5-flash",
+    "selectedModelDisplayName": "Gemini 2.5 Flash"
+  },
+  "calls": [
+    {
+      "purpose": "simulation assumption review",
+      "outputOwnership": "simulation",
+      "timestamp": "2026-05-19T17:10:32.493Z",
+      "modelName": "models/gemini-2.5-flash",
+      "status": "succeeded",
+      "httpStatus": 200,
+      "statusText": "OK",
+      "latencyMs": 4030,
+      "responseId": "ipkMaorTGLz-nsEP6sibyAc",
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "promptTokenCount": 150,
+        "candidatesTokenCount": 181,
+        "totalTokenCount": 681,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 150
+          }
+        ],
+        "thoughtsTokenCount": 350,
+        "serviceTier": "standard"
+      },
+      "finishReasons": [
+        "STOP"
+      ],
+      "safetyRatings": [
+        []
+      ],
+      "responseText": "{\"verdict\":\"Reasonable and evidence-bounded\",\"ownershipStatus\":\"Gemini owns only interpretation\",\"rationale\":\"The simulation demonstrates significant improvements across multiple key metrics: response time decreased from 32 to 18 minutes, congestion from 82 to 54, affected people from 2400 to 1600, radius from 850m to 550m, water severity from 68 to 44, heat severity from 72 to 46, resource utilization increased from 0% to 72%, heat coverage from 20% to 84%, alert risk from 70 to 34, and correction time was established at 8 minutes.\",\"limits\":\"The simulation uses synthetic scenario data. Deterministic helpers compute before/after metrics, with Gemini's ownership limited to interpretation.\"}",
+      "responseJson": {
+        "verdict": "Reasonable and evidence-bounded",
+        "ownershipStatus": "Gemini owns only interpretation",
+        "rationale": "The simulation demonstrates significant improvements across multiple key metrics: response time decreased from 32 to 18 minutes, congestion from 82 to 54, affected people from 2400 to 1600, radius from 850m to 550m, water severity from 68 to 44, heat severity from 72 to 46, resource utilization increased from 0% to 72%, heat coverage from 20% to 84%, alert risk from 70 to 34, and correction time was established at 8 minutes.",
+        "limits": "The simulation uses synthetic scenario data. Deterministic helpers compute before/after metrics, with Gemini's ownership limited to interpretation."
+      },
+      "parseStatus": "parseable_json",
+      "parseError": null,
+      "responseComplete": true,
+      "successCriteria": {
+        "httpOk": true,
+        "noMaxTokens": true,
+        "hasCompleteText": true,
+        "parseableJson": true,
+        "noSecretLeakage": true
+      },
+      "requestStored": {
+        "promptPurpose": "simulation assumption review",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      },
+      "error": null
+    },
+    {
+      "purpose": "baseline fairness interpretation",
+      "outputOwnership": "baseline",
+      "timestamp": "2026-05-19T17:10:36.526Z",
+      "modelName": "models/gemini-2.5-flash",
+      "status": "partial_or_failed",
+      "httpStatus": 200,
+      "statusText": "OK",
+      "latencyMs": 4638,
+      "responseId": "jZkMauiANZyjnsEP6PeikQU",
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "promptTokenCount": 99,
+        "candidatesTokenCount": 21,
+        "totalTokenCount": 853,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 99
+          }
+        ],
+        "thoughtsTokenCount": 733,
+        "serviceTier": "standard"
+      },
+      "finishReasons": [
+        "MAX_TOKENS"
+      ],
+      "safetyRatings": [
+        []
+      ],
+      "responseText": "{\n  \"verdict\": \"Potentially a Strawman\",\n  \"ownershipStatus\": \"",
+      "responseJson": null,
+      "parseStatus": "parse_failed",
+      "parseError": "Unterminated string in JSON at position 63 (line 3 column 23)",
+      "responseComplete": false,
+      "successCriteria": {
+        "httpOk": true,
+        "noMaxTokens": false,
+        "hasCompleteText": false,
+        "parseableJson": false,
+        "noSecretLeakage": true
+      },
+      "requestStored": {
+        "promptPurpose": "baseline fairness interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      },
+      "error": null
+    },
+    {
+      "purpose": "recovery interpretation",
+      "outputOwnership": "recovery",
+      "timestamp": "2026-05-19T17:10:41.166Z",
+      "modelName": "models/gemini-2.5-flash",
+      "status": "succeeded",
+      "httpStatus": 200,
+      "statusText": "OK",
+      "latencyMs": 3226,
+      "responseId": "kpkMaq6SH5eUnsEPhd3GkQY",
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "promptTokenCount": 109,
+        "candidatesTokenCount": 172,
+        "totalTokenCount": 674,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 109
+          }
+        ],
+        "thoughtsTokenCount": 393,
+        "serviceTier": "standard"
+      },
+      "finishReasons": [
+        "STOP"
+      ],
+      "safetyRatings": [
+        []
+      ],
+      "responseText": "{\n  \"verdict\": \"Yes\",\n  \"ownershipStatus\": \"mobile-caused\",\n  \"rationale\": \"DrainGuard recovery is directly triggered by an accepted mobile FieldVerificationReport (vr_g10_water_001) at step_008_mobile_verification, which reports shallow localized water and visible pipe leakage. This report changes the assessment from probable flood to confirmed water-main burst, leading to corrections in public drafts, escalation of utility repair, release/reassignment of rescue capacity, and retention of traffic and heat support.\",\n  \"limits\": \"Recovery occurs only after an accepted mobile FieldVerificationReport (vr_g10_water_001) at step_008_mobile_verification, specifically when it reports shallow localized water and visible pipe leakage.\"\n}",
+      "responseJson": {
+        "verdict": "Yes",
+        "ownershipStatus": "mobile-caused",
+        "rationale": "DrainGuard recovery is directly triggered by an accepted mobile FieldVerificationReport (vr_g10_water_001) at step_008_mobile_verification, which reports shallow localized water and visible pipe leakage. This report changes the assessment from probable flood to confirmed water-main burst, leading to corrections in public drafts, escalation of utility repair, release/reassignment of rescue capacity, and retention of traffic and heat support.",
+        "limits": "Recovery occurs only after an accepted mobile FieldVerificationReport (vr_g10_water_001) at step_008_mobile_verification, specifically when it reports shallow localized water and visible pipe leakage."
+      },
+      "parseStatus": "parseable_json",
+      "parseError": null,
+      "responseComplete": true,
+      "successCriteria": {
+        "httpOk": true,
+        "noMaxTokens": true,
+        "hasCompleteText": true,
+        "parseableJson": true,
+        "noSecretLeakage": true
+      },
+      "requestStored": {
+        "promptPurpose": "recovery interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      },
+      "error": null
+    },
+    {
+      "purpose": "degraded-mode interpretation",
+      "outputOwnership": "degradedMode",
+      "timestamp": "2026-05-19T17:10:44.392Z",
+      "modelName": "models/gemini-2.5-flash",
+      "status": "succeeded",
+      "httpStatus": 200,
+      "statusText": "OK",
+      "latencyMs": 4393,
+      "responseId": "lZkMaovwLNCE7M8PnpLxsAU",
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "promptTokenCount": 105,
+        "candidatesTokenCount": 143,
+        "totalTokenCount": 838,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 105
+          }
+        ],
+        "thoughtsTokenCount": 590,
+        "serviceTier": "standard"
+      },
+      "finishReasons": [
+        "STOP"
+      ],
+      "safetyRatings": [
+        []
+      ],
+      "responseText": "{\n  \"verdict\": true,\n  \"ownershipStatus\": \"System\",\n  \"rationale\": \"The system explicitly acknowledges a stale traffic feed, uses multiple data sources (cached traffic, field reports), quantifies data quality (sourceDataQualityScore 80), applies a confidence adjustment (confidenceImpactScore -20), and links specific actions and traces, all indicating a structured, evidence-aware fallback mechanism.\",\n  \"limits\": \"The system operates in degraded mode due to a stale traffic feed, relying on cached data and field reports. A confidenceImpactScore of -20 is applied, reflecting the reduced reliability compared to real-time, high-quality data.\"\n}",
+      "responseJson": {
+        "verdict": true,
+        "ownershipStatus": "System",
+        "rationale": "The system explicitly acknowledges a stale traffic feed, uses multiple data sources (cached traffic, field reports), quantifies data quality (sourceDataQualityScore 80), applies a confidence adjustment (confidenceImpactScore -20), and links specific actions and traces, all indicating a structured, evidence-aware fallback mechanism.",
+        "limits": "The system operates in degraded mode due to a stale traffic feed, relying on cached data and field reports. A confidenceImpactScore of -20 is applied, reflecting the reduced reliability compared to real-time, high-quality data."
+      },
+      "parseStatus": "parseable_json",
+      "parseError": null,
+      "responseComplete": true,
+      "successCriteria": {
+        "httpOk": true,
+        "noMaxTokens": true,
+        "hasCompleteText": true,
+        "parseableJson": true,
+        "noSecretLeakage": true
+      },
+      "requestStored": {
+        "promptPurpose": "degraded-mode interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      },
+      "error": null
+    }
+  ],
+  "capturedOwnership": {
+    "simulation": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "simulation assumption review",
+      "modelName": "models/gemini-2.5-flash",
+      "responseId": "ipkMaorTGLz-nsEP6sibyAc",
+      "parseStatus": "parseable_json",
+      "finishReasons": [
+        "STOP"
+      ]
+    },
+    "baseline": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked_partial_gemini_provenance",
+      "evidenceCallPurpose": "baseline fairness interpretation",
+      "modelName": null,
+      "responseId": null,
+      "parseStatus": "parse_failed",
+      "finishReasons": [
+        "MAX_TOKENS"
+      ]
+    },
+    "recovery": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "recovery interpretation",
+      "modelName": "models/gemini-2.5-flash",
+      "responseId": "kpkMaq6SH5eUnsEPhd3GkQY",
+      "parseStatus": "parseable_json",
+      "finishReasons": [
+        "STOP"
+      ]
+    },
+    "degradedMode": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "degraded-mode interpretation",
+      "modelName": "models/gemini-2.5-flash",
+      "responseId": "lZkMaovwLNCE7M8PnpLxsAU",
+      "parseStatus": "parseable_json",
+      "finishReasons": [
+        "STOP"
+      ]
+    }
+  },
+  "ownershipStatusChanges": [
+    {
+      "ownership": "simulation",
+      "from": "blocked_pending_antigravity_capture",
+      "to": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "simulation assumption review"
+    },
+    {
+      "ownership": "recovery",
+      "from": "blocked_pending_antigravity_capture",
+      "to": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "recovery interpretation"
+    },
+    {
+      "ownership": "degradedMode",
+      "from": "blocked_pending_antigravity_capture",
+      "to": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "degraded-mode interpretation"
+    }
+  ],
+  "demoEvidenceEligible": false,
+  "exportableAsCapturedGeminiTrace": false,
+  "secretHandling": {
+    "apiKeyPersisted": false,
+    "apiKeyPrinted": false,
+    "secretHeadersStored": false,
+    "rawSecretMaterialStored": false
+  },
+  "traceUsageNotes": [
+    "One or more calls failed remediation criteria; this artifact is audit trail only unless every call succeeds.",
+    "Responses are real Gemini API responses captured from process.env.GOOGLE_API_KEY; the key and secret headers are not stored.",
+    "This artifact captures interpretation ownership only; deterministic helpers remain responsible for metric arithmetic.",
+    "The scenario remains synthetic demo data and does not represent real dispatch, public alerts, or social media collection."
+  ]
+}

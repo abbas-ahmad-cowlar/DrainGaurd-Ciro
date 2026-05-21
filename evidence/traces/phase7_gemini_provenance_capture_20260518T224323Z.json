@@ -1,0 +1,262 @@
+{
+  "artifactType": "failed_provenance_attempt",
+  "phase": "Phase 7 Gemini provenance capture for DrainGuard CIRO Phase 6 outcomes",
+  "createdAt": "2026-05-18T22:43:37.762Z",
+  "credentialCheck": {
+    "source": "process.env.GOOGLE_API_KEY",
+    "status": "set",
+    "apiKeyStored": false,
+    "apiKeyPrinted": false
+  },
+  "apiProvider": "Google Generative Language API",
+  "apiEndpointFamily": "v1beta generateContent",
+  "sdkDependencyAdded": false,
+  "modelSelection": {
+    "status": "succeeded",
+    "selectedModelName": "models/gemini-2.5-flash",
+    "selectedModelDisplayName": "Gemini 2.5 Flash",
+    "generateContentCapableModelCount": 33,
+    "latencyMs": 14442
+  },
+  "calls": [
+    {
+      "purpose": "minimal Gemini connectivity check",
+      "outputOwnership": "connectivity",
+      "timestamp": "2026-05-18T22:43:24.365Z",
+      "modelName": "models/gemini-2.5-flash",
+      "modelDisplayName": "Gemini 2.5 Flash",
+      "status": "succeeded",
+      "httpStatus": 200,
+      "latencyMs": 1392,
+      "responseId": "DZYLaoPhB4vo7M8P1pmwsAM",
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "promptTokenCount": 22,
+        "candidatesTokenCount": 4,
+        "totalTokenCount": 177,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22
+          }
+        ],
+        "thoughtsTokenCount": 151,
+        "serviceTier": "standard"
+      },
+      "finishReasons": [
+        "MAX_TOKENS"
+      ],
+      "safetyRatings": [
+        []
+      ],
+      "responseText": "Here is the JSON",
+      "responseJson": null,
+      "requestStored": {
+        "promptPurpose": "minimal Gemini connectivity check",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      }
+    },
+    {
+      "purpose": "simulation assumption review",
+      "outputOwnership": "simulation",
+      "timestamp": "2026-05-18T22:43:25.758Z",
+      "modelName": "models/gemini-2.5-flash",
+      "modelDisplayName": "Gemini 2.5 Flash",
+      "status": "succeeded",
+      "httpStatus": 200,
+      "latencyMs": 3941,
+      "responseId": "DpYLauHGH6qN7M8PgtnA0QE",
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "promptTokenCount": 347,
+        "candidatesTokenCount": 15,
+        "totalTokenCount": 1032,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 347
+          }
+        ],
+        "thoughtsTokenCount": 670,
+        "serviceTier": "standard"
+      },
+      "finishReasons": [
+        "MAX_TOKENS"
+      ],
+      "safetyRatings": [
+        []
+      ],
+      "responseText": "{\n  \"verdict\": \"Reasonable and Evidence-Bounded\",",
+      "responseJson": null,
+      "requestStored": {
+        "promptPurpose": "simulation assumption review",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      }
+    },
+    {
+      "purpose": "baseline fairness interpretation",
+      "outputOwnership": "baseline",
+      "timestamp": "2026-05-18T22:43:29.699Z",
+      "modelName": "models/gemini-2.5-flash",
+      "modelDisplayName": "Gemini 2.5 Flash",
+      "status": "succeeded",
+      "httpStatus": 200,
+      "latencyMs": 3426,
+      "responseId": "EpYLaoqeG4mmkdUPlZvTqQ4",
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "promptTokenCount": 316,
+        "candidatesTokenCount": 16,
+        "totalTokenCount": 1002,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 316
+          }
+        ],
+        "thoughtsTokenCount": 670,
+        "serviceTier": "standard"
+      },
+      "finishReasons": [
+        "MAX_TOKENS"
+      ],
+      "safetyRatings": [
+        []
+      ],
+      "responseText": "{\n  \"verdict\": \"Simple but Fair\",\n  \"ownership",
+      "responseJson": null,
+      "requestStored": {
+        "promptPurpose": "baseline fairness interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      }
+    },
+    {
+      "purpose": "recovery interpretation",
+      "outputOwnership": "recovery",
+      "timestamp": "2026-05-18T22:43:33.125Z",
+      "modelName": "models/gemini-2.5-flash",
+      "modelDisplayName": "Gemini 2.5 Flash",
+      "status": "succeeded",
+      "httpStatus": 200,
+      "latencyMs": 3897,
+      "responseId": "FZYLaofMNb2unsEP_4vZgAM",
+      "modelVersion": "gemini-2.5-flash",
+      "usageMetadata": {
+        "promptTokenCount": 254,
+        "candidatesTokenCount": 16,
+        "totalTokenCount": 939,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 254
+          }
+        ],
+        "thoughtsTokenCount": 669,
+        "serviceTier": "standard"
+      },
+      "finishReasons": [
+        "MAX_TOKENS"
+      ],
+      "safetyRatings": [
+        []
+      ],
+      "responseText": "{\n  \"verdict\": \"Full Operational Adaptation\",\n  \"ownership",
+      "responseJson": null,
+      "requestStored": {
+        "promptPurpose": "recovery interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      }
+    },
+    {
+      "purpose": "degraded-mode interpretation",
+      "outputOwnership": "degradedMode",
+      "timestamp": "2026-05-18T22:43:37.022Z",
+      "modelName": "models/gemini-2.5-flash",
+      "status": "failed",
+      "httpStatus": 503,
+      "httpStatusText": "Service Unavailable",
+      "latencyMs": 740,
+      "errorClass": "GeminiGenerateContentHttpError",
+      "errorStatus": "HTTP_503",
+      "errorBody": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}",
+      "requestStored": {
+        "promptPurpose": "degraded-mode interpretation",
+        "promptTextStored": false,
+        "secretHeadersStored": false,
+        "apiKeyStored": false
+      }
+    }
+  ],
+  "capturedOwnership": {
+    "simulation": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "simulation assumption review",
+      "modelName": "models/gemini-2.5-flash",
+      "responseId": "DpYLauHGH6qN7M8PgtnA0QE"
+    },
+    "baseline": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "baseline fairness interpretation",
+      "modelName": "models/gemini-2.5-flash",
+      "responseId": "EpYLaoqeG4mmkdUPlZvTqQ4"
+    },
+    "recovery": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "recovery interpretation",
+      "modelName": "models/gemini-2.5-flash",
+      "responseId": "FZYLaofMNb2unsEP_4vZgAM"
+    },
+    "degradedMode": {
+      "previousStatus": "blocked_pending_antigravity_capture",
+      "status": "blocked",
+      "evidenceCallPurpose": "degraded-mode interpretation",
+      "modelName": "models/gemini-2.5-flash",
+      "responseId": null
+    }
+  },
+  "ownershipStatusChanges": [
+    {
+      "ownership": "simulation",
+      "from": "blocked_pending_antigravity_capture",
+      "to": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "simulation assumption review"
+    },
+    {
+      "ownership": "baseline",
+      "from": "blocked_pending_antigravity_capture",
+      "to": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "baseline fairness interpretation"
+    },
+    {
+      "ownership": "recovery",
+      "from": "blocked_pending_antigravity_capture",
+      "to": "captured_gemini_provenance_available",
+      "evidenceCallPurpose": "recovery interpretation"
+    }
+  ],
+  "demoEvidenceEligible": false,
+  "exportableAsCapturedGeminiTrace": false,
+  "secretHandling": {
+    "apiKeyPersisted": false,
+    "apiKeyPrinted": false,
+    "secretHeadersStored": false,
+    "rawSecretMaterialStored": false
+  },
+  "traceUsageNotes": [
+    "Responses are real Gemini API responses captured from process.env.GOOGLE_API_KEY.",
+    "This artifact captures interpretation ownership only; deterministic helpers remain responsible for metric arithmetic.",
+    "The scenario remains synthetic demo data and does not represent real dispatch, public alerts, or social media collection.",
+    "No API key, secret headers, or raw secret material are stored in this artifact."
+  ]
+}

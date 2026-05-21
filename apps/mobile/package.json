@@ -1,0 +1,37 @@
+{
+  "name": "@drainguard/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DrainGuard CIRO Expo React Native responder app foundation.",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"dist/src/__tests__/*.test.js\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@drainguard/agents": "0.1.0",
+    "@drainguard/contracts": "0.1.0",
+    "@drainguard/scenario": "0.1.0",
+    "@expo/metro-runtime": "55.0.11",
+    "@react-navigation/native": "7.2.4",
+    "expo": "55.0.25",
+    "expo-constants": "55.0.16",
+    "expo-linking": "55.0.15",
+    "expo-router": "55.0.15",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-native": "0.83.6",
+    "react-native-gesture-handler": "2.30.1",
+    "react-native-reanimated": "4.2.1",
+    "react-native-safe-area-context": "5.6.2",
+    "react-native-screens": "4.23.0",
+    "react-native-web": "0.21.2",
+    "react-native-worklets": "0.7.4"
+  }
+}

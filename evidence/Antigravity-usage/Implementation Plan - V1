@@ -1,0 +1,201 @@
+# DrainGuard CIRO — `decisions.md` Implementation Plan
+
+## Background
+
+The `DrainGaurd/` directory currently contains only two files:
+- `context.md` — locked project context for execution agents
+- `mastermind.md` — coordinator-only workflow manual
+
+According to `mastermind.md` **Stage 1 (Decision Discovery)**, the very first file that must be created is `decisions.md`. It is the source of truth for every major variable in the project. Nothing else (blueprint, architecture, data contracts, phase plans) may be written until decisions are finalized.
+
+The `decisions.md` does **not** exist yet. This plan creates it.
+
+---
+
+## Scope
+
+Create `c:\Users\COWLAR\projects\MYSELF\DrainGaurd\decisions.md` from scratch, acting as the **Decision Architect Agent** as defined in `mastermind.md §2`.
+
+**Single output file:** `decisions.md`  
+**Must not touch:** `context.md`, `mastermind.md`
+
+---
+
+## Open Questions
+
+> [!IMPORTANT]
+> The decisions in `context.md` are already described as **locked and finalized** as of 2026-05-17. `mastermind.md` says steps 1–13 are complete. This means `decisions.md` was produced earlier but is **not present** in the current directory.
+>
+> **Two possibilities:**
+> 1. `decisions.md` was deleted or never transferred to this working directory. In this case, I should **reconstruct** it from the locked choices already captured in `context.md` (§7 Locked Decisions Summary).
+> 2. You want a **fresh/new** `decisions.md` written from scratch as if we're at the beginning of Stage 1, with all options and recommendations still open.
+>
+> **My recommended approach:** Reconstruct `decisions.md` from the locked decisions in `context.md`. Every decision ID, selected option, and status already implied by `context.md` §7 will be recorded as `locked`. This gives you the authoritative decisions file the planning stack needs without reopening settled choices. Please confirm or redirect before I execute.
+
+---
+
+## Proposed File Structure
+
+Per `mastermind.md §2` (Decision Architect Agent), each entry must include:
+
+| Field | Description |
+|---|---|
+| `Decision ID` | `DG-D001`, `DG-D002`, … |
+| `Category` | Grouping of related decisions |
+| `Variable / Question` | The specific thing being decided |
+| `Available Options` | All reasonable alternatives that were considered |
+| `Recommended Option` | The agent-recommended choice with reasoning |
+| `Reasoning` | Why this option beats the others |
+| `Risks / Trade-offs` | What is lost or risked by this choice |
+| `Selected Option` | What was actually chosen |
+| `Status` | `proposed` / `selected` / `changed` / `locked` |
+
+---
+
+## Decision Categories & Full Decision Inventory
+
+Based on `context.md §7` and `mastermind.md §1 (Stage 1)`, the file will cover **32 decisions** across 10 categories:
+
+### Category 1 — Product Scope
+| ID | Variable |
+|---|---|
+| DG-D001 | Project type: focused simulator vs broad production platform |
+| DG-D028 | Out-of-scope enforcement list |
+
+### Category 2 — Demo Location & Scenario
+| ID | Variable |
+|---|---|
+| DG-D002 | Target city/sector and heat zone identity |
+| DG-D003 | Crisis story: flood vs water-main burst + simultaneous heat emergency |
+| DG-D018 | Water-main burst role: competing hypothesis vs separate incident |
+| DG-D017 | Heat emergency role: compact but real second incident |
+
+### Category 3 — Users & Roles
+| ID | Variable |
+|---|---|
+| DG-D004 | Primary user roles |
+| DG-D005 | Mobile app user identity (field responder, not citizen) |
+
+### Category 4 — Mobile App
+| ID | Variable |
+|---|---|
+| DG-D005 | Mobile app role: responder pocket command app |
+
+### Category 5 — Dashboard
+| ID | Variable |
+|---|---|
+| DG-D006 | Dashboard scope: no dashboard / read-only companion / full ops dashboard (Option C) |
+
+### Category 6 — Signal Sources & Data Strategy
+| ID | Variable |
+|---|---|
+| DG-D007 | Number and type of signal streams |
+| DG-D008 | Data strategy: deterministic mock vs real APIs vs hybrid |
+
+### Category 7 — AI / Agent Architecture
+| ID | Variable |
+|---|---|
+| DG-D009 | Number and identity of Antigravity agents |
+| DG-D010 | Confidence model: weighted evidence vs threshold rules |
+| DG-D011 | Severity model: composite score vs single-factor |
+
+### Category 8 — Resources, Allocation & Alerts
+| ID | Variable |
+|---|---|
+| DG-D012 | Resource pool definition |
+| DG-D013 | Allocation strategy: candidate plan comparison |
+| DG-D014 | Public alert strategy: staged zone-based drafts with human approval |
+| DG-D015 | Field verification: agent-generated task to responder app |
+| DG-D016 | False-positive recovery: full correction workflow |
+
+### Category 9 — Simulation, Evidence & Robustness
+| ID | Variable |
+|---|---|
+| DG-D019 | Before/after metrics: compact set vs rich analytics |
+| DG-D020 | Stakeholder set |
+| DG-D022 | Featured robustness/degraded mode: stale traffic feed |
+| DG-D023 | Baseline comparison: rule-based same-input baseline |
+| DG-D029 | Trace evidence format: structured Antigravity trace timeline |
+| DG-D030 | Scenario control: deterministic timeline with manual step controls |
+| DG-D031 | Incident lifecycle: compact operational lifecycle |
+
+### Category 10 — UX, Stack & Deliverables
+| ID | Variable |
+|---|---|
+| DG-D021 | Privacy: synthetic data only with safety guardrails |
+| DG-D024 | Visual/UX direction: calm operational crisis command style |
+| DG-D025 | Tech stack: Expo React Native + React/Next.js |
+| DG-D026 | Demo story format: single crisis timeline story |
+| DG-D027 | Deliverables: complete hackathon evidence package |
+| DG-D032 | Decision lock gate: all decisions locked before blueprint |
+
+---
+
+## Implementation Tasks
+
+### Task 1 — Draft the file header and intro section
+- File path: `DrainGaurd/decisions.md`
+- Write: title, date, source provenance, usage rules, authority statement.
+
+### Task 2 — Write Category 1: Product Scope (DG-D001, DG-D028)
+- Reconstruct options, reasoning, risks, selected choice, and `locked` status from `context.md §6`.
+
+### Task 3 — Write Category 2: Demo Location & Scenario (DG-D002, DG-D003, DG-D017, DG-D018)
+- Source: `context.md §5`, §7.
+
+### Task 4 — Write Category 3 & 4: Users & Roles, Mobile App (DG-D004, DG-D005)
+- Source: `context.md §8`, §7.
+
+### Task 5 — Write Category 5: Dashboard (DG-D006)
+- Source: `context.md §9`, §7.
+- Must capture all three options (no dashboard / companion / full ops) and explain why Option C was selected.
+
+### Task 6 — Write Category 6: Signal Sources & Data (DG-D007, DG-D008)
+- Source: `context.md §10`, §12.
+
+### Task 7 — Write Category 7: AI/Agent Architecture (DG-D009, DG-D010, DG-D011)
+- Source: `context.md §11`, §7.
+- Must name all six agents and their reasoning.
+
+### Task 8 — Write Category 8: Resources, Allocation & Alerts (DG-D012–DG-D016)
+- Source: `context.md §7`, blueprint §17–§19.
+
+### Task 9 — Write Category 9: Simulation, Evidence & Robustness (DG-D019–DG-D023, DG-D029–DG-D031)
+- Source: `context.md §7`, §14.
+
+### Task 10 — Write Category 10: UX, Stack & Deliverables (DG-D021, DG-D024–DG-D027, DG-D032)
+- Source: `context.md §7`, §14, §15.
+
+### Task 11 — Write the Decision Change Log section
+- Record that all 32 decisions were finalized before blueprint creation.
+- Reflect the history as implied by `context.md §18`.
+
+### Task 12 — Final self-check
+- Verify all 32 IDs are present and none contradict `context.md §17` (What Must Not Change).
+- Verify no new decisions are invented beyond what context.md implies.
+
+---
+
+## Verification Plan
+
+### Automated Checks
+- All 32 decision IDs (DG-D001 through DG-D032) present in file.
+- Every entry has all 8 required fields.
+- No decision has `status: proposed` (all must be `locked`).
+- No entry contradicts `context.md §17`.
+
+### Manual Verification
+- Read through with `context.md §7` side by side.
+- Confirm DG-D006 captures all three dashboard options and the Option C reasoning.
+- Confirm DG-D009 names all six agents.
+- Confirm DG-D014 states public alerts are staged drafts requiring human approval.
+- Confirm DG-D021 states synthetic-data-only and no real personal data.
+
+---
+
+## What This Plan Does NOT Do
+
+- Does **not** modify `context.md` or `mastermind.md`.
+- Does **not** create `blueprint.md`, phase plans, or any other file.
+- Does **not** reopen any locked decision unless you explicitly ask.
+- Does **not** add new decisions beyond what `context.md` implies.

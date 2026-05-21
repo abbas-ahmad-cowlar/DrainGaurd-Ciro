@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "DrainGuard CIRO Responder",
+    "slug": "drainguard-ciro-responder",
+    "scheme": "drainguard-ciro",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "android": {
+      "package": "com.drainguard.ciro"
+    },
+    "extra": {
+      "syntheticDataLabel": "Synthetic demo data",
+      "antigravityEvidencePolicy": "blocked_pending_antigravity_capture_until_verified",
+      "eas": {
+        "projectId": "ffa71f44-a11d-4769-814d-c3b0d402039f"
+      }
+    }
+  }
+}

@@ -1,0 +1,250 @@
+# Phase 3 — Antigravity Agent Orchestration & Trace Timeline: Task Checklist
+
+Phase file: `planning/phases/phase4.md`  
+Blueprint phase: **Phase 3: Antigravity agent orchestration and trace timeline**  
+Status: ✅ All tasks complete
+
+---
+
+## 1. Pre-Implementation Checks
+
+- [x] Read `context.md`, `planning/blueprint.md`, `planning/phases/phase4.md`
+- [x] Read `planning/supporting/architecture.md`, `data_contracts.md`, `visual_design.md`, `demo_plan.md`, `verification_matrix.md`
+- [x] Verified Phase 0, 1, 2 outputs exist: workspace, shared contracts, scenario engine + snapshots
+- [x] Confirmed `packages/contracts/` exports `AgentRun`, `AgentOutput`, `AgentTraceEvent`, `ActionLedgerEntry` schemas
+- [x] Confirmed `packages/scenario/` exports engine snapshots, object refs, and planned agent linkage for all 11 main steps + 3 robustness steps
+- [x] Confirmed 6 approved agent role names: `signal_fusion`, `classification_confidence`, `severity_evolution`, `resource_allocation`, `communication_alerting`, `verification_recovery_robustness`
+- [x] Confirmed 10 approved output types: `signal_fusion`, `classification`, `severity`, `allocation`, `alert_sequence`, `verification_task`, `recovery`, `degraded_mode`, `simulation`, `baseline`
+- [x] Confirmed 6 approved trace event kinds: `observe`, `reason`, `decide`, `act`, `evaluate`, `adapt`
+- [x] Confirmed active package manager: npm workspaces
+- [x] Confirmed no live API dependency required for primary scenario
+
+---
+
+## 2. Package Scaffold
+
+- [x] Create `packages/agents/src/` directory structure
+- [x] Create `packages/agents/package.json` (`@drainguard/agents`)
+- [x] Create `packages/agents/tsconfig.json`
+- [x] Create `packages/agents/src/index.ts` — exports all public adapters, orchestration, roles, trace, ledger, evidence, simulation
+- [x] Register `@drainguard/agents` in root npm workspace
+- [x] Update `packages/agents/README.md` — role responsibilities, executor modes, evidence labels, trace export behavior, no-fake-trace guardrails
+
+---
+
+## 3. Executor Adapters
+
+- [x] `adapters/executor-types.ts` — `AgentExecutor`, `ExecutorRequest`, `ExecutorResult` interface definitions
+- [x] `adapters/antigravity-executor.ts` — live Antigravity/Gemini-backed adapter
+  - [x] Designed as production evidence adapter; never returns hardcoded outputs
+  - [x] Mode: `antigravity_generated`, status: `succeeded` or `failed`
+  - [x] `rawTraceRef` points to real live run log or provider trace artifact
+- [x] `adapters/captured-replay-executor.ts` — replays only real prior Antigravity runs
+  - [x] Preserves source run ids, trace refs, tool/action refs from captured run
+  - [x] Mode: `captured_replay`, status: `captured_replay`
+  - [x] Captured-replay label preserved through run/output provenance and manifest metadata
+- [x] `adapters/test-only-executor.ts` — unit test and local validation only
+  - [x] Outputs never exported to `evidence/traces/`
+  - [x] Never described as Antigravity evidence in README or matrix
+
+---
+
+## 4. Orchestration Layer
+
+- [x] `orchestration/agent-orchestrator.ts` — main `runAgentOrchestration()` function
+  - [x] Consumes scenario engine `ScenarioEngineRun` snapshots and object refs
+  - [x] Runs exactly 6 approved agents — no others
+  - [x] Maps each canonical scenario step to required agent roles
+  - [x] Produces `AgentRun`, `AgentOutput`, `AgentTraceEvent` through contract validators
+  - [x] Preserves `scenarioRunId` and `scenarioStepId` from engine
+  - [x] Routes state-changing outputs through state router
+  - [x] Fails closed: state-changing succeeded output without `toolCallRefs` → validation error
+  - [x] Exports trace timeline only when every row validates
+  - [x] Export fails if Signal Fusion rows lack `signal_fusion` AgentOutput linkage
+- [x] `orchestration/agent-step-plan.ts` — per-step trace plans for all 11 + 3 steps
+- [x] `orchestration/agent-state-router.ts` — `AgentStateDeltaPackage` aggregation
+- [x] `orchestration/scenario-snapshot-reader.ts` — reads engine snapshots into `AgentScenarioSnapshot`
+
+---
+
+## 5. Role Definitions
+
+- [x] `roles/role-definitions.ts` — all 6 roles with: observed inputs, reasoning, allowed output types, allowed state delta refs, required trace kinds, allowed action ledger types, tool-call requirements, no-tool-call policy, owned scenario steps, VM rows proved
+- [x] `roles/role-reasoning-outputs.ts` — per-role `noToolCallReason` validation helpers
+
+### Signal Fusion Agent
+- [x] Observe signals, source credibility, freshness, location confidence, duplicate flags, mention velocity, data-quality state
+- [x] Output type: `signal_fusion` only — no substitutes allowed
+- [x] Trace rows link `agentOutputIds` to contract-valid `signal_fusion` outputs
+- [x] `step_002_social_cluster`: creates/references clustered signal set
+- [x] `step_r01_duplicate_social_downweight`: duplicate/downweight reasoning reduces confidence
+- [x] `step_r02_low_location_confidence`: confidence cap or verification/escalation reasoning
+- [x] `clinic_call` encoded as `payload.signalSubtype` under `citizen_social` — never a new source enum
+
+### Classification & Confidence Agent
+- [x] Maintains flood + water-main hypotheses on same `inc_g10_water_001` until accepted verification
+- [x] Heat emergency classification real after heat index + vulnerability corroboration
+- [x] Uses weighted evidence factors from DG-D010 and score bands from data_contracts
+- [x] `classification` outputs for: initial, utility-clue update, post-verification recovery
+- [x] Classification history preserved (confidence deltas visible to UI phases)
+- [x] G-10 NOT reclassified to confirmed water-main before accepted mobile verification
+
+### Severity & Evolution Agent
+- [x] Composite severity for G-10 and heat incident using DG-D011 factors
+- [x] Confidence and severity remain separate fields
+- [x] Explains affected population/radius, urgency, vulnerability, spread risk, duration, infrastructure impact
+- [x] Reviews simulation assumptions before deterministic helpers compute metric deltas
+- [x] `severity` outputs + trace rows for assessment and evolution
+- [x] Heat severity compact but real — influences allocation
+
+### Resource Allocation Agent
+- [x] Compares 3 candidate plans: flood-heavy, balanced/heat-protective, recovery/utility-focused
+- [x] Explains trade-offs: impact reduction, response time, vulnerability coverage, scarcity, side-effect risk
+- [x] Protects at least one heat response resource after heat escalation
+- [x] After mobile verification: releases/reassigns at least one flood resource
+- [x] Makes utility crew primary for likely/confirmed water-main
+- [x] `allocation` outputs + `simulation` ownership for selected-plan assumption review
+- [x] All allocation outputs include `resourceTradeOff`
+- [x] Stale traffic triggers conservative routing assumptions
+
+### Communication & Alert Sequencing Agent
+- [x] Compares all-at-once broadcast vs staged zone messaging
+- [x] Drafts: public alert, traffic police, responder, health/hospital, utility, command/media
+- [x] All public alerts preserved as `Simulated draft, not sent`
+- [x] No real alert send path exposed
+- [x] Delays only lower-risk guidance, not imminent life-safety warnings
+- [x] Corrects/narrows/retracts flood wording after water-main evidence strengthens
+- [x] `alert_sequence` outputs + action ledger entries for message lifecycle
+- [x] Heat emergency receives health/hospital or heat-safety message
+- [x] Corrected/retracted alerts reference previous alert/message refs
+
+### Verification, Recovery & Robustness Agent
+- [x] Creates targeted verification task at `step_007_utility_clue` with rationale
+- [x] Evaluates `ResponderStatusUpdate` + `FieldVerificationReport` at `step_008_mobile_verification`
+- [x] Accepted verification quality checks: `acceptedAsEvidence`, pipe-leakage/water-depth evidence, road blockage impact, simulated photo flag, location confidence, responder confidence, completeness
+- [x] Incomplete/delayed/unable/low-confidence reports → cap confidence, no confirmed reclassification
+- [x] Triggers full recovery: reclassify, resource release/reassign, message correction, utility escalation, trace adaptation
+- [x] Owns degraded-mode fallback for stale traffic
+- [x] Owns same-input baseline fairness explanation
+- [x] `verification_task`, `recovery`, `degraded_mode`, `simulation`, `baseline` outputs
+
+---
+
+## 6. Trace Builders
+
+- [x] `trace/agent-run-builder.ts` — builds contract-valid `AgentRun` records
+  - [x] `run_` ids, UTC timestamps, all required fields
+  - [x] `rawTraceRef` only for real live or captured runs
+  - [x] Status/provenance mode table enforced
+- [x] `trace/agent-output-builder.ts` — builds contract-valid `AgentOutput` records
+  - [x] `out_` ids, all required fields including `provenance`, `synthetic`
+  - [x] `assumptionRefs` + `metricComputationRefs` for `simulation`/`baseline`
+- [x] `trace/trace-event-builder.ts` — builds contract-valid `AgentTraceEvent` records
+  - [x] `trace_` ids, UTC `occurredAt`, approved `agentName` and `eventKind`
+  - [x] `exportable = true` only for demo-eligible rows
+  - [x] `rawTraceRef` only for real raw/captured Antigravity log
+  - [x] Signal Fusion rows: `agentOutputIds` must point to `signal_fusion` outputs
+- [x] `trace/trace-timeline.ts` — `createTraceTimeline()` assembles full timeline from runs/outputs/events
+- [x] `trace/trace-export.ts` — exports timeline JSON; rejects rows with fake evidence
+- [x] `trace/trace-validation.ts` — `validateTracePackage()` enforces all invariants
+- [x] `trace/tool-call-policy.ts` — defines when `toolCallRefs` are required
+- [x] `trace/no-tool-call-policy.ts` — validates `noToolCallReason` strings; rejects broad/vague reasons
+
+---
+
+## 7. Action Ledger Linkage
+
+- [x] `ledger/action-ledger-linker.ts` — links agent outputs to `ActionLedgerEntry` records
+- [x] All 10 required action types covered: `traffic_reroute`, `responder_dispatch`, `hospital_prepare`, `utility_ticket`, `public_alert_draft`, `resource_release`, `resource_reallocation`, `verification_task`, `alert_correction`, `degraded_mode_fallback`
+- [x] All 8 required action statuses covered: `proposed`, `pending_approval`, `approved_for_simulation`, `simulated`, `updated`, `retracted`, `released`, `archived`
+- [x] `triggerRef`, `targetRef`, `relatedTraceEventIds`, `simulated: true`, `synthetic: true` all present
+- [x] No ledger entry represents a real dispatch or public alert
+
+---
+
+## 8. Simulation & Baseline Ownership
+
+- [x] `simulation/simulation-ownership.ts` — `createSimulationOwnershipEvidence()`
+  - [x] Responsible agent owns selected-plan interpretation and assumption review
+  - [x] Deterministic helpers compute metric deltas; agent links via `metricComputationRefs`
+  - [x] `assumptionRefs` linked for side effects, confidence limitations, heat/recovery relevance
+- [x] `simulation/baseline-ownership.ts` — `createBaselineOwnershipEvidence()`
+  - [x] Same-input fairness stated: same signals, same resources, same zones, same metric definitions
+  - [x] 45-minute baseline correction delay stated as assumed scenario delay, not real-world claim
+  - [x] Antigravity owns interpretation, limitations, fairness explanation
+- [x] `simulation/helpers/baseline-rule-metrics.ts` — deterministic baseline comparison table
+- [x] `simulation/helpers/before-after-metrics.ts` — deterministic before/after metric helpers
+- [x] `simulation/provenance/agent-output-readiness.ts`
+- [x] `simulation/provenance/metric-provenance.ts`
+- [x] `simulation/simulation-baseline-orchestrator.ts`
+- [x] All simulation/baseline result builders (7 files)
+
+---
+
+## 9. Evidence Feed Selectors
+
+- [x] `evidence/evidence-feed-selectors.ts` — selectors for mobile + dashboard evidence feeds
+  - [x] Uses canonical object refs, not new UI-specific business state
+  - [x] Exposes trace refs, action ledger refs, verification task/report refs, simulation/baseline ownership refs
+  - [x] Does not implement mobile or dashboard UI
+
+---
+
+## 10. Step Coverage Verification
+
+- [x] `step_001_social_water`: Signal Fusion `observe`
+- [x] `step_002_social_cluster`: Signal Fusion `observe`/`evaluate` duplicate + mention velocity
+- [x] `step_003_rainfall_support`: Classification `reason`/`decide` — flood probable, water-main competing
+- [x] `step_004_traffic_spike`: Severity `reason`/`evaluate` severity + side-effect risk
+- [x] `step_005_heat_signal`: Signal Fusion `observe` + Classification `reason` for possible heat
+- [x] `step_006_heat_escalation`: Severity `decide` + Resource Allocation `decide` multi-crisis trade-off
+- [x] `step_007_utility_clue`: Classification `reason` + Communication `act` + Verification `act` (task creation)
+- [x] `step_008_mobile_verification`: Verification `adapt` + Classification `adapt` + Resource Allocation `adapt` + Communication `adapt` + ledger update
+- [x] `step_009_traffic_stale`: Verification/Robustness `evaluate` + Communication/Allocation conservative fallback
+- [x] `step_010_simulation_update`: Severity/Resource Allocation `evaluate` `simulation` ownership + assumption review
+- [x] `step_011_baseline_compare`: Verification/Recovery/Robustness `evaluate` `baseline` ownership + fairness explanation
+- [x] `step_r01_duplicate_social_downweight`: Signal Fusion `evaluate` duplicate/downweight
+- [x] `step_r02_low_location_confidence`: Signal Fusion/Verification `evaluate` confidence cap
+- [x] `step_r03_rate_limit_fallback`: Verification/Robustness `evaluate` cached/manual fallback
+
+---
+
+## 11. Tests
+
+- [x] `__tests__/agent-orchestrator.test.ts` — full orchestration run with test-only executor
+- [x] `__tests__/agent-step-plan.test.ts` — step-to-role coverage completeness
+- [x] `__tests__/action-ledger-linkage.test.ts` — all 10 action types, all 8 statuses
+- [x] `__tests__/evidence-feed-selectors.test.ts` — canonical ref exposure, no UI-state copies
+- [x] `__tests__/executor-provenance-policy.test.ts` — test-only vs captured vs live mode separation
+- [x] `__tests__/role-ownership.test.ts` — each output type owned by exactly one role
+- [x] `__tests__/role-reasoning-outputs.test.ts` — `noToolCallReason` valid/invalid cases
+- [x] `__tests__/scenario-snapshot-reader.test.ts` — snapshot reads produce correct object refs
+- [x] `__tests__/simulation-baseline-ownership.test.ts` — simulation/baseline assumption refs + fairness summary
+- [x] `__tests__/trace-builders-policy.test.ts` — `rawTraceRef`, `toolCallRefs`, `noToolCallReason` policy
+- [x] `__tests__/trace-export.test.ts` — export rejects fake/test-only rows
+- [x] Simulation sub-tests (11 files): baseline comparison, degraded mode, heat outcome, public alert outcome, recovery, robustness, simulation result, action ledger integration, fairness, deterministic helpers, agent ownership provenance
+- [x] All 11 agent tests + 11 simulation tests pass ✅
+
+---
+
+## 12. Evidence & Documentation
+
+- [x] `evidence/demo/phase3_agent_orchestration_evidence.md` — implementation facts, commands run, trace export status, provenance labels
+- [x] `evidence/traces/antigravity_trace_sr_dg_demo_001.json` — exported only when backed by live/captured Antigravity run evidence
+- [x] `README.md` updated — Antigravity orchestration usage, evidence status, no overclaiming mobile/dashboard/simulation
+- [x] `packages/agents/README.md` — executor modes, evidence labels, trace export, no-fake-trace guardrails
+- [x] `planning/supporting/verification_matrix.md` updated conservatively for real agent orchestration evidence rows only
+
+---
+
+## 13. Final Guardrail Checks
+
+- [x] No mobile or dashboard UI added
+- [x] No new crisis types, agent roles, or scenario steps added
+- [x] No fake `rawTraceRef` paths fabricated
+- [x] Signal Fusion uses only `signal_fusion` output type
+- [x] `clinic_call` remains `payload.signalSubtype` under `citizen_social`
+- [x] `noToolCallReason` never substitutes for missing state-update or action refs
+- [x] Test-only executor outputs never appear in `evidence/traces/`
+- [x] No `planning/phases/phase5.md` or other phase file modified
+- [x] `planning/supporting/data_contracts.md` not edited
